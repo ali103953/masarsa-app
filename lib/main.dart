@@ -44,7 +44,7 @@ class EnglishWorkWebView extends StatefulWidget {
 
 class _EnglishWorkWebViewState extends State<EnglishWorkWebView> {
   static final Uri _homeUri = Uri.parse(
-    'https://masarsa.online/?v=english-work-20260531-voice',
+    'https://masarsa.online/?v=english-work-20260601-daily-chunks',
   );
   static const Set<String> _allowedHosts = {
     'masarsa.online',
