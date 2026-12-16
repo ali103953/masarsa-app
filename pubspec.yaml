@@ -1,7 +1,7 @@
 name: masarsa_app
 description: Arabic-first English for Work SA training app wrapper.
 publish_to: 'none'
-version: 1.0.3+5
+version: 1.0.4+46
 
 environment:
   sdk: ">=3.3.0 <4.0.0"
