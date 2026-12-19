@@ -1,0 +1,1011 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#201a39">
+  <title>MASARSA | إنجليزي العمل</title>
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; media-src file:; base-uri 'none'; form-action 'none'">
+  <style>
+:root {
+  color-scheme: light;
+  --paper: #f8f7fb;
+  --white: #fff;
+  --ink: #241e37;
+  --muted: #605969;
+  --accent: #6541ac;
+  --accent-dark: #4b2b89;
+  --lavender: #eee7fb;
+  --line: #e5deeb;
+  --night: #201a39;
+  --amber: #ffdf9e;
+  --green: #195b4b;
+  font-family: 'Segoe UI', Tahoma, Arial, sans-serif;
+  background: var(--paper);
+  color: var(--ink);
+  font-synthesis: none;
+}
+* { box-sizing: border-box; }
+body { margin: 0; }
+button, input, textarea { font: inherit; }
+button, a { touch-action: manipulation; }
+button { cursor: pointer; }
+a { color: inherit; }
+[hidden] { display: none !important; }
+:focus-visible { outline: 3px solid #ac7fff; outline-offset: 3px; }
+.skip { position: fixed; top: 6px; right: 6px; z-index: 9; padding: 12px; background: white; transform: translateY(-140%); }
+.skip:focus { transform: translateY(0); }
+.topbar { background: var(--white); border-bottom: 1px solid var(--line); }
+.topbar-inner { max-width: 1120px; height: 78px; margin: auto; padding: 0 24px; display: flex; align-items: center; justify-content: space-between; gap: 15px; }
+.brand { display: inline-flex; gap: 11px; text-decoration: none; align-items: center; }
+.brand b { font-size: 17px; letter-spacing: .075em; }
+.brand small { display: block; font-size: 12px; color: var(--muted); margin-top: 3px; }
+.brand-mark { width: 40px; height: 40px; background: var(--night); border-radius: 12px; display: grid; place-content: center; grid-auto-flow: column; gap: 4px; }
+.brand-mark i { display: block; width: 6px; height: 17px; transform: skew(-22deg); border-radius: 2px; background: #d6b7ff; }
+.brand-mark i + i { background: var(--amber); height: 12px; align-self: end; }
+.desktop-nav { display: flex; gap: clamp(8px,2vw,26px); align-items: center; }
+.desktop-nav a { border-radius: 8px; text-decoration: none; font-weight: 600; color: var(--muted); font-size: 14px; padding: 9px; }
+.desktop-nav a[aria-current], .desktop-nav a:hover { color: var(--accent-dark); background: var(--lavender); }
+.preview-label { font-size: 12px; font-weight: 650; color: var(--accent-dark); border: 1px solid #e1d4ef; padding: 7px 11px; border-radius: 30px; white-space: nowrap; text-decoration: none; display: inline-flex; gap: 7px; align-items: center; min-height: 40px; }
+.preview-label[aria-current], .preview-label:hover { background: var(--lavender); }
+.main { max-width: 1120px; min-height: 75vh; margin: auto; padding: 28px 24px 48px; outline: none; }
+.hero { position: relative; isolation: isolate; overflow: hidden; border-radius: 28px; padding: clamp(24px,5vw,62px); background: radial-gradient(ellipse at 4% 110%, #634a9c 0%, transparent 65%), var(--night); color: #fff; display: grid; grid-template-columns: 1.2fr .8fr; align-items: center; gap: 40px; }
+.hero::before { content: ''; position: absolute; z-index: -1; width: 350px; height: 350px; inset-inline-end: -105px; bottom: -205px; border: 1px solid #d0b9ff43; border-radius: 50%; box-shadow: 0 0 0 32px #d0b9ff10, 0 0 0 64px #d0b9ff10; }
+.eyebrow { color: #dfc6fd; margin: 0 0 11px; font-size: 13px; font-weight: 700; }
+.hero h1 { font-size: clamp(33px,4.7vw,59px); margin: 0; line-height: 1.15; letter-spacing: -.035em; }
+.hero .lead { font-size: clamp(16px,1.7vw,19px); color: #e5dcef; margin: 16px 0 22px; max-width: 33ch; line-height: 1.75; }
+.hero-example { border-radius: 19px; background: #fff; color: var(--ink); padding: 21px; box-shadow: 0 10px 24px #100b27a3; max-width: 365px; transform: rotate(-2deg); }
+.hero-example .quote-icon { line-height: 1; color: #7553bd; font-family: Georgia, serif; font-size: 33px; }
+.hero-example .english { font-size: clamp(17px,2.2vw,22px); margin: 2px 0 11px; font-weight: 690; }
+.hero-example .translation { font-size: 14px; margin: 0 0 10px; }
+.hero-example .button { width: 100%; }
+.button { min-height: 44px; align-items: center; justify-content: center; display: inline-flex; gap: 7px; padding: 9px 15px; font-weight: 675; text-decoration: none; text-align: center; color: var(--accent-dark); background: var(--lavender); border: 1px solid transparent; border-radius: 11px; }
+.button:hover { background: #e5d8f8; }
+.button.primary { color: #fff; background: var(--accent); }
+.button.primary:hover { background: var(--accent-dark); }
+.hero .primary { background: var(--amber); color: #2d2039; }
+.hero .primary:hover { background: #ffe9be; }
+.button.outline { background: #fff; border-color: var(--line); }
+.button.outline:hover { background: var(--lavender); }
+.button[aria-pressed="true"] { background: #e8f5ee; color: var(--green); }
+.button:disabled { cursor: default; opacity: .6; }
+.section-head { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; margin: 26px 0 13px; }
+.section-head h2 { margin: 0; font-size: 23px; }
+.section-head p, .muted { color: var(--muted); }
+.section-head p { margin: 0; font-size: 13px; }
+.tiles { display: grid; grid-template-columns: repeat(4,minmax(0,1fr)); gap: 13px; }
+.tile { border: 1px solid var(--line); background: white; border-radius: 18px; padding: 16px; text-decoration: none; display: flex; flex-direction: column; gap: 8px; min-height: 162px; }
+.tile:hover { border-color: #c6a9ee; box-shadow: 0 5px 17px #4425640d; }
+.tile-symbol { width: 39px; height: 39px; display: grid; place-items: center; border-radius: 12px; color: var(--accent-dark); background: var(--lavender); font-size: 20px; }
+.tile:nth-child(2) .tile-symbol { background: #fff1d6; color: #805511; }
+.tile:nth-child(3) .tile-symbol { background: #e3f3ed; color: var(--green); }
+.tile:nth-child(4) .tile-symbol { background: #f3e4ee; color: #783960; }
+.tile h3 { margin: 1px 0 0; font-size: 17px; }
+.tile p { line-height: 1.65; font-size: 14px; color: var(--muted); margin: 0; }
+.tile-en { display: inline-block; color: var(--accent-dark); font-size: 13px; font-weight: 650; }
+.tile > .tile-en { display: block; text-align: right; margin-top: -5px; }
+.en-line { direction: ltr; text-align: left; font-size: 14px; color: var(--muted); line-height: 1.6; margin: 6px 0 10px; overflow-wrap: anywhere; }
+.page-en { text-align: right; color: var(--accent-dark); font-weight: 660; margin: 0 0 12px; }
+.context-en { background: var(--paper); border-radius: 10px; padding: 10px 13px; }
+.page { width: min(100%, 860px); margin: 0 auto; }
+.page h1 { margin: 4px 0 5px; font-size: clamp(29px,4vw,43px); line-height: 1.2; }
+.page-intro { margin: 0 0 22px; color: var(--muted); line-height: 1.65; }
+.back { display: inline-flex; align-items: center; min-height: 44px; text-decoration: none; color: var(--accent-dark); font-weight: 600; }
+.card { background: white; border: 1px solid var(--line); border-radius: 17px; padding: clamp(15px,3vw,23px); margin-block: 10px; }
+.card h2, .card h3 { margin: 0 0 8px; }
+.card p, .feedback p { line-height: 1.65; }
+.stack > * + * { margin-top: 13px; }
+.english { direction: ltr; text-align: left; overflow-wrap: anywhere; }
+.phrase-en { font-size: 19px; font-weight: 640; margin: 11px 0 5px; }
+.translation { color: var(--muted); line-height: 1.6; }
+.hint { font-size: 14px; color: var(--muted); }
+.actions { display: flex; flex-wrap: wrap; gap: 7px; align-items: center; }
+.chips { display: flex; flex-wrap: wrap; gap: 7px; margin-block: 13px; }
+.chips .button { flex-direction: column; gap: 2px; max-width: 100%; border-radius: 18px; background: #fff; border-color: var(--line); font-size: 14px; line-height: 1.35; }
+.chip-en, .search-en, #phrase-count-en { color: var(--muted); font-size: 12px; font-weight: 550; }
+.chip-en { overflow-wrap: anywhere; }
+.phrase-guide { text-align: right; margin: -16px 0 18px; }
+.search-en, #phrase-count-en { display: block; margin-top: 3px; text-align: right; }
+.phrase-tally { margin: 12px 0; }
+.chips .button[aria-pressed="true"] { background: var(--lavender); border-color: #ddccf1; color: var(--accent-dark); }
+.tag { display: inline-block; background: var(--lavender); color: var(--accent-dark); line-height: 1.45; padding: 4px 9px; border-radius: 7px; font-size: 12px; font-weight: 650; }
+.free-tag { background: #e5f5ed; color: var(--green); }
+.access-comparison, .plan-grid { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 13px; }
+.access-comparison .card, .plan-grid .card { margin-block: 0 13px; }
+.access-card { background: #f1ebfc; border-color: #d9c7f2; }
+.plan-card { border-color: #d8c5ed; }
+.plan-card .button { width: 100%; }
+.plan-price { font-size: clamp(23px,4vw,32px); font-weight: 730; margin: 12px 0; }
+.plan-price small { font-size: 14px; color: var(--muted); font-weight: 650; white-space: nowrap; }
+.plan-saving { color: var(--green); font-weight: 670; }
+.more-content { text-align: center; }
+.secondary-link { color: var(--accent-dark); font-weight: 650; }
+.split-heading { display: flex; align-items: baseline; gap: 10px; justify-content: space-between; }
+.split-heading h2 { font-size: 19px; }
+.list-link { display: block; text-decoration: none; }
+.list-link:hover { border-color: #bd9de7; }
+.list-link .action-text { color: var(--accent-dark); font-weight: 675; margin-bottom: 0; }
+.prompt { font-weight: 650; background: var(--lavender); padding: 12px 15px; border-radius: 10px; margin: 14px 0; }
+.choice { text-align: left; direction: ltr; background: #fff; color: var(--ink); width: 100%; display: block; border: 1px solid #dbd0e4; border-radius: 11px; padding: 12px 15px; min-height: 48px; margin-block: 8px; line-height: 1.55; }
+.choice:hover, .choice[aria-pressed="true"] { background: var(--lavender); border-color: #ac90d5; }
+.feedback { border-inline-start: 4px solid var(--accent); background: var(--lavender); padding: 12px; border-radius: 8px; margin: 13px 0; }
+.feedback.good { border-color: var(--green); background: #e8f5ee; }
+.feedback p { margin: 6px 0; }
+label { display: block; font-weight: 650; margin-bottom: 6px; }
+input[type="search"], input[type="text"] { min-height: 44px; width: 100%; border: 1px solid #d8cce3; border-radius: 10px; padding: 9px 12px; color: var(--ink); background: #fff; }
+.inputs { display: grid; grid-template-columns: 1fr 1fr; gap: 11px; margin: 14px 0; }
+.mail { direction: ltr; text-align: left; line-height: 1.7; font-size: 16px; overflow-wrap: anywhere; }
+.mail-body { white-space: pre-wrap; margin-bottom: 0; }
+.clipboard-fallback { width: 100%; min-height: 140px; direction: ltr; }
+.mobile-nav { display: none; }
+.toast:empty { display: none; }
+.toast { margin: 0; position: fixed; inset-inline: 20px; bottom: 22px; z-index: 10; background: var(--night); color: white; border-radius: 12px; padding: 12px 20px; max-width: 420px; margin-inline: auto; text-align: center; box-shadow: 0 3px 18px #15102344; }
+@media (max-width: 760px) {
+  .desktop-nav { display: none; }
+  .topbar-inner { height: 65px; padding: 0 16px; }
+  .main { padding: 17px 15px calc(94px + env(safe-area-inset-bottom)); }
+  .hero { grid-template-columns: 1fr; padding: 23px; gap: 20px; border-radius: 23px; }
+  .hero h1 { max-width: 18ch; }
+  .hero .lead { margin: 11px 0 14px; }
+  .hero-example { transform: none; max-width: none; padding: 13px 15px; }
+  .hero-example .quote-icon { display: none; }
+  .hero-example .english { margin-top: 0; }
+  .hero-example .button { width: auto; }
+  .tiles { grid-template-columns: repeat(2,minmax(0,1fr)); gap: 9px; }
+  .tile { min-height: 143px; padding: 13px; }
+  .section-head { margin-top: 20px; }
+  .mobile-nav { position: fixed; inset-inline: 0; bottom: 0; z-index: 8; display: grid; grid-template-columns: repeat(5,minmax(0,1fr)); background: #fff; border-top: 1px solid var(--line); padding: 5px 4px calc(5px + env(safe-area-inset-bottom)); }
+  .mobile-nav a { text-align: center; min-height: 52px; text-decoration: none; color: var(--muted); border-radius: 10px; display: grid; align-content: center; gap: 2px; font-size: 11px; font-weight: 675; }
+  .mobile-nav a span { font-size: 20px; line-height: 1; }
+  .mobile-nav a[aria-current] { color: var(--accent-dark); background: var(--lavender); }
+  .toast { bottom: calc(72px + env(safe-area-inset-bottom)); }
+}
+@media (max-width: 370px) {
+  .inputs, .access-comparison, .plan-grid { grid-template-columns: 1fr; }
+  .section-head p { display: none; }
+}
+
+</style>
+</head>
+<body>
+  <a class="skip" href="#content">انتقل إلى المحتوى</a>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="#home" aria-label="MASARSA، الرئيسية">
+        <span class="brand-mark" aria-hidden="true"><i></i><i></i></span>
+        <span><b lang="en" dir="ltr">MASARSA</b><small>إنجليزي العمل</small></span>
+      </a>
+      <nav class="desktop-nav" aria-label="الأقسام">
+        <a href="#phrases" data-nav="phrases">جمل الاجتماعات</a>
+        <a href="#practice" data-nav="practice">محاكاة المواقف</a>
+        <a href="#emails" data-nav="emails">قوالب الإيميلات</a>
+        <a href="#review" data-nav="review">مراجعتي</a>
+      </nav>
+      <a class="preview-label" href="#plans" data-nav="plans"><b lang="en" dir="ltr">Plus</b><span>الخطط</span></a>
+    </div>
+  </header>
+  <main class="main" id="content" tabindex="-1">
+    <div id="app"><p>جارٍ تجهيز المعاينة…</p></div>
+  </main>
+  <nav class="mobile-nav" aria-label="التنقل">
+    <a href="#home" data-nav="home"><span aria-hidden="true">⌂</span>الرئيسية</a>
+    <a href="#phrases" data-nav="phrases"><span aria-hidden="true">❝</span>الجمل</a>
+    <a href="#practice" data-nav="practice"><span aria-hidden="true">▷</span>المواقف</a>
+    <a href="#emails" data-nav="emails"><span aria-hidden="true">✉</span>الإيميلات</a>
+    <a href="#review" data-nav="review"><span aria-hidden="true">↻</span>مراجعتي</a>
+  </nav>
+  <p class="toast" id="notice" role="status" aria-atomic="true"></p>
+  <noscript>فعّل JavaScript لتجرّب الأقسام.</noscript>
+  <script>
+(() => {
+'use strict';
+const phraseCatalog = {"schemaVersion":1,"titleAr":"جمل الاجتماعات","titleEn":"Meeting Phrases","descriptionAr":"جمل عملية للاستعداد للاجتماعات والمشاركة فيها بثقة، مع ترجمة عربية وموقف مناسب لكل جملة.","categories":[{"id":"opening","nameAr":"افتتاح الاجتماع وجدول الأعمال","nameEn":"Opening and agenda"},{"id":"progress","nameAr":"عرض التقدم والمستجدات","nameEn":"Progress updates"},{"id":"schedule","nameAr":"الجداول الزمنية والتأخير","nameEn":"Schedules and delays"},{"id":"risks","nameAr":"المخاطر والمشكلات","nameEn":"Risks and issues"},{"id":"clarification","nameAr":"الاستيضاح والمقاطعة اللبقة","nameEn":"Clarification and polite interruptions"},{"id":"alternatives","nameAr":"الاختلاف المهني والبدائل","nameEn":"Professional disagreement and alternatives"},{"id":"actions","nameAr":"القرارات ومسؤوليات التنفيذ","nameEn":"Decisions and action owners"},{"id":"closing","nameAr":"ختام الاجتماع والمتابعة","nameEn":"Closing and follow-up"}],"phrases":[{"id":"opening-01","categoryId":"opening","en":"Let's begin by confirming today's priorities.","ar":"لنبدأ بتأكيد أولويات اليوم.","hintAr":"لافتتاح الاجتماع وتحديد ما يستحق التركيز."},{"id":"opening-02","categoryId":"opening","en":"The purpose of this meeting is to agree on the next steps.","ar":"الهدف من هذا الاجتماع هو الاتفاق على الخطوات المقبلة.","hintAr":"لتوضيح الهدف قبل الدخول في التفاصيل."},{"id":"opening-03","categoryId":"opening","en":"We have thirty minutes, so let's focus on the key decisions.","ar":"لدينا ثلاثون دقيقة، لذا لنركز على القرارات الأساسية.","hintAr":"لإدارة وقت الاجتماع بوضوح."},{"id":"opening-04","categoryId":"opening","en":"Before we start, does anyone have an item to add?","ar":"قبل أن نبدأ، هل لدى أحد بند يود إضافته؟","hintAr":"لإتاحة إضافة بند إلى جدول الأعمال."},{"id":"opening-05","categoryId":"opening","en":"Let's review the agenda and agree on the order of discussion.","ar":"لنراجع جدول الأعمال ونتفق على ترتيب النقاش.","hintAr":"لتنظيم الموضوعات قبل بدء المناقشة."},{"id":"opening-06","categoryId":"opening","en":"By the end of this meeting, we need a clear action plan.","ar":"نحتاج إلى خطة عمل واضحة بحلول نهاية هذا الاجتماع.","hintAr":"لتحديد النتيجة المطلوبة من الاجتماع."},{"id":"progress-01","categoryId":"progress","en":"We have completed the planned activities for this week.","ar":"أنجزنا الأنشطة المخطط لها لهذا الأسبوع.","hintAr":"لعرض ما أُنجز في التحديث الأسبوعي."},{"id":"progress-02","categoryId":"progress","en":"The project is progressing as planned, with one issue to resolve.","ar":"يتقدم المشروع وفق الخطة، مع وجود مشكلة واحدة تحتاج إلى حل.","hintAr":"لعرض حالة المشروع مع توضيح الاستثناء."},{"id":"progress-03","categoryId":"progress","en":"The design review is complete, and we are ready for the next stage.","ar":"اكتملت مراجعة التصميم، ونحن جاهزون للمرحلة التالية.","hintAr":"للإعلان عن اكتمال مرحلة فنية."},{"id":"progress-04","categoryId":"progress","en":"We are waiting for approval before starting the site activities.","ar":"ننتظر الاعتماد قبل بدء أعمال الموقع.","hintAr":"لتوضيح سبب انتظار بدء العمل."},{"id":"progress-05","categoryId":"progress","en":"The team has made good progress since our last meeting.","ar":"حقق الفريق تقدمًا جيدًا منذ اجتماعنا السابق.","hintAr":"لإبراز تقدم الفريق بين الاجتماعات."},{"id":"progress-06","categoryId":"progress","en":"Here is a brief update on the work completed and the remaining tasks.","ar":"إليكم تحديثًا موجزًا عن الأعمال المنجزة والمهام المتبقية.","hintAr":"للانتقال إلى عرض موجز لحالة الأعمال."},{"id":"schedule-01","categoryId":"schedule","en":"The current delay is affecting the next project milestone.","ar":"يؤثر التأخير الحالي في الموعد الرئيسي التالي للمشروع.","hintAr":"لتوضيح أثر التأخير على الجدول."},{"id":"schedule-02","categoryId":"schedule","en":"We need an updated schedule with realistic completion dates.","ar":"نحتاج إلى جدول زمني محدّث بمواعيد إنجاز واقعية.","hintAr":"لطلب تحديث قابل للتنفيذ للجدول الزمني."},{"id":"schedule-03","categoryId":"schedule","en":"What is the impact of this change on the completion date?","ar":"ما أثر هذا التغيير على موعد الإنجاز؟","hintAr":"للاستفسار عن أثر تغيير مقترح."},{"id":"schedule-04","categoryId":"schedule","en":"Please confirm when the revised drawings will be available.","ar":"يرجى تأكيد موعد توفر المخططات المعدّلة.","hintAr":"لتثبيت موعد تسليم مدخلات يحتاجها الفريق."},{"id":"schedule-05","categoryId":"schedule","en":"We should agree on a recovery plan before the next meeting.","ar":"ينبغي أن نتفق على خطة لتعويض التأخير قبل الاجتماع المقبل.","hintAr":"لتحويل مناقشة التأخير إلى خطة واضحة."},{"id":"schedule-06","categoryId":"schedule","en":"Can we complete this activity without delaying the following work?","ar":"هل يمكننا إنجاز هذا النشاط دون تأخير الأعمال اللاحقة؟","hintAr":"لفحص ارتباط نشاط بالأنشطة التي تليه."},{"id":"risks-01","categoryId":"risks","en":"The main risk is the late delivery of critical materials.","ar":"الخطر الرئيسي هو تأخر توريد المواد الضرورية.","hintAr":"لتحديد أهم خطر يواجه تنفيذ الأعمال."},{"id":"risks-02","categoryId":"risks","en":"We need to assess the impact before making a decision.","ar":"نحتاج إلى تقييم الأثر قبل اتخاذ قرار.","hintAr":"لطلب تقييم واضح قبل الالتزام بحل."},{"id":"risks-03","categoryId":"risks","en":"Who can help us resolve this issue?","ar":"من يستطيع مساعدتنا في حل هذه المشكلة؟","hintAr":"لتحديد الجهة القادرة على دعم الحل."},{"id":"risks-04","categoryId":"risks","en":"Let's agree on a practical way to reduce this risk.","ar":"لنتفق على وسيلة عملية للحد من هذا الخطر.","hintAr":"لتوجيه النقاش نحو إجراء لتقليل المخاطر."},{"id":"risks-05","categoryId":"risks","en":"This issue needs management attention because it affects several teams.","ar":"تحتاج هذه المشكلة إلى اهتمام الإدارة لأنها تؤثر في عدة فرق.","hintAr":"لتوضيح سبب الحاجة إلى دعم الإدارة."},{"id":"risks-06","categoryId":"risks","en":"We should raise this concern early to avoid further disruption.","ar":"ينبغي أن نطرح هذا التخوف مبكرًا لتجنب مزيد من التعطيل.","hintAr":"لتشجيع التنبيه المبكر إلى مشكلة محتملة."},{"id":"clarification-01","categoryId":"clarification","en":"Could you clarify what you mean by that?","ar":"هل يمكنك توضيح ما تقصده بذلك؟","hintAr":"لطلب التوضيح عندما تكون الفكرة غير واضحة."},{"id":"clarification-02","categoryId":"clarification","en":"Could you give us a specific example?","ar":"هل يمكنك إعطاؤنا مثالًا محددًا؟","hintAr":"لتحويل شرح عام إلى مثال ملموس."},{"id":"clarification-03","categoryId":"clarification","en":"Let me confirm that I have understood correctly.","ar":"دعني أتأكد من أنني فهمت بشكل صحيح.","hintAr":"للتمهيد لتلخيص ما فهمته من المتحدث."},{"id":"clarification-04","categoryId":"clarification","en":"May I add one point before we move on?","ar":"هل يمكنني إضافة نقطة واحدة قبل أن ننتقل إلى الموضوع التالي؟","hintAr":"للمداخلة بأدب قبل انتهاء الموضوع."},{"id":"clarification-05","categoryId":"clarification","en":"Sorry to interrupt, but could we clarify the deadline?","ar":"أعتذر عن المقاطعة، لكن هل يمكننا توضيح الموعد النهائي؟","hintAr":"لمقاطعة قصيرة تهدف إلى تثبيت الموعد."},{"id":"clarification-06","categoryId":"clarification","en":"Could you please repeat the last point more slowly?","ar":"هل يمكنك تكرار النقطة الأخيرة ببطء أكثر، من فضلك؟","hintAr":"لطلب إعادة الشرح عندما يصعب متابعة الكلام."},{"id":"alternatives-01","categoryId":"alternatives","en":"I see your point, but I have a different concern.","ar":"أتفهم وجهة نظرك، لكن لديّ تخوف آخر.","hintAr":"لطرح تحفظك مع إظهار فهم وجهة النظر الأخرى."},{"id":"alternatives-02","categoryId":"alternatives","en":"Could we consider another option before making a decision?","ar":"هل يمكننا النظر في خيار آخر قبل اتخاذ القرار؟","hintAr":"لفتح المجال أمام بديل دون رفض مباشر."},{"id":"alternatives-03","categoryId":"alternatives","en":"I suggest we compare the two options using the same criteria.","ar":"أقترح أن نقارن الخيارين باستخدام المعايير نفسها.","hintAr":"لإجراء مقارنة عادلة بين البدائل."},{"id":"alternatives-04","categoryId":"alternatives","en":"That approach may work, provided we address the resource gap.","ar":"قد ينجح هذا الأسلوب، بشرط أن نعالج النقص في الموارد.","hintAr":"لإبداء قبول مشروط بمعالجة عائق عملي."},{"id":"alternatives-05","categoryId":"alternatives","en":"Would it be more practical to complete the work in phases?","ar":"هل سيكون تنفيذ العمل على مراحل أكثر عملية؟","hintAr":"لاقتراح تقسيم العمل إلى مراحل قابلة للتنفيذ."},{"id":"alternatives-06","categoryId":"alternatives","en":"Let's focus on a solution that works for all the teams involved.","ar":"لنركز على حل يناسب جميع الفرق المعنية.","hintAr":"لإعادة النقاش إلى حل مشترك بين الفرق."},{"id":"actions-01","categoryId":"actions","en":"Who will be responsible for this action?","ar":"من سيكون مسؤولًا عن تنفيذ هذا الإجراء؟","hintAr":"لتحديد مسؤول واضح عن الإجراء المتفق عليه."},{"id":"actions-02","categoryId":"actions","en":"Let's assign an owner and a due date to each action.","ar":"لنحدد مسؤولًا وموعد إنجاز لكل إجراء.","hintAr":"لتحويل النقاش إلى إجراءات قابلة للمتابعة."},{"id":"actions-03","categoryId":"actions","en":"Please send the updated plan by the end of the day.","ar":"يرجى إرسال الخطة المحدّثة قبل نهاية اليوم.","hintAr":"لطلب مخرج محدد ضمن موعد واضح."},{"id":"actions-04","categoryId":"actions","en":"We have agreed to proceed with the revised approach.","ar":"اتفقنا على المضي بالأسلوب المعدّل.","hintAr":"لتأكيد القرار الذي توصل إليه المشاركون."},{"id":"actions-05","categoryId":"actions","en":"Could you confirm the decision and the reason behind it?","ar":"هل يمكنك تأكيد القرار وسببه؟","hintAr":"لتوضيح ما تقرر والأساس الذي بُني عليه."},{"id":"actions-06","categoryId":"actions","en":"Let's record this decision and share it with the relevant teams.","ar":"لنوثّق هذا القرار ونشاركه مع الفرق المعنية.","hintAr":"لضمان توثيق القرار ووصوله إلى من يحتاجه."},{"id":"closing-01","categoryId":"closing","en":"Let me summarize the key decisions before we close.","ar":"دعوني ألخّص القرارات الأساسية قبل أن نختتم.","hintAr":"للانتقال إلى خلاصة الاجتماع."},{"id":"closing-02","categoryId":"closing","en":"Does everyone agree on the actions and deadlines?","ar":"هل يتفق الجميع على الإجراءات والمواعيد النهائية؟","hintAr":"للتأكد من وضوح الالتزامات قبل الختام."},{"id":"closing-03","categoryId":"closing","en":"Please let us know promptly if you expect any difficulties.","ar":"يرجى إبلاغنا فورًا إذا توقعتم أي صعوبات.","hintAr":"لتشجيع المتابعة المبكرة قبل تعثر التنفيذ."},{"id":"closing-04","categoryId":"closing","en":"We will review progress at the next meeting.","ar":"سنراجع التقدم في الاجتماع المقبل.","hintAr":"لتحديد نقطة المتابعة التالية."},{"id":"closing-05","categoryId":"closing","en":"Thank you for your input and support.","ar":"شكرًا لمساهماتكم ودعمكم.","hintAr":"لختام الاجتماع بتقدير مهني للمشاركين."},{"id":"closing-06","categoryId":"closing","en":"I will circulate the meeting minutes and action list after this meeting.","ar":"سأرسل محضر الاجتماع وقائمة الإجراءات بعد هذا الاجتماع.","hintAr":"لتوضيح ما سترسله للمتابعة بعد الاجتماع."}]};
+const scenarios = [
+  {
+    id: "project-delay",
+    title: "تأخر توريد قطعة للمشروع",
+    titleEn: "A key delivery is late",
+    context: "تأخّر توريد لوحة كهربائية ثلاثة أيام. يمكن للفريق مواصلة الأعمال التحضيرية، لكن موعد الاختبار لم يتأكد بعد.",
+    contextEn: "An electrical panel delivery is three days late. The team can continue preparing the site, but the test date is still uncertain.",
+    prompt: "Your project lead asks, “How will the delivery delay affect the test date?”",
+    options: [
+      {
+        text: "The panel is three days late. We'll update you once it arrives.",
+        feedback: "ذكرت مدة التأخير بوضوح. الفريق يحتاج أيضًا معرفة الأعمال التي يمكن مواصلتها وموعد التحديث القادم.",
+        feedbackEn: "You stated how late the delivery is. Also say what work can continue and when the team can expect an update.",
+      },
+      {
+        text: "The panel is three days late. Prep can continue, and I'll confirm the impact on testing by tomorrow noon.",
+        feedback: "ربطت سبب التأخير بما يستطيع الفريق عمله الآن، وحددت موعدًا لمراجعة أثره من دون تأكيد موعد اختبار غير محسوم.",
+        feedbackEn: "You explained the delay, identified work that can continue, and gave an update time while the test date is still uncertain.",
+      },
+      {
+        text: "The panel is three days late, but we should still be able to test as planned.",
+        feedback: "يمكن طمأنة الفريق بعد مراجعة الجدول. هنا بقاء موعد الاختبار مجرد افتراض، فاذكر ما ستتحقق منه ومتى.",
+        feedbackEn: "The team can make a firm plan after a schedule check. Say when you will confirm whether the original test date still works.",
+      },
+    ],
+    correctIndex: 1,
+    model: "The panel delivery is three days behind schedule. We can continue the prep work, and I'll confirm the impact on the test date by tomorrow noon.",
+    translation: "توريد اللوحة متأخر ثلاثة أيام عن الجدول. يمكننا مواصلة الأعمال التحضيرية، وسأؤكد أثر التأخير على موعد الاختبار بحلول ظهر الغد.",
+    takeaway: "اذكر مدة التأخير، وما يمكن إنجازه الآن، وموعد تحديث أثره على الجدول.",
+    takeawayEn: "State the length of the delay, what the team can do now, and when you will confirm the schedule impact.",
+    phraseId: "schedule-01",
+    templateId: "delay-update",
+  },
+  {
+    id: "missing-approval",
+    title: "بدء العمل بانتظار الاعتماد",
+    titleEn: "Approval is still pending",
+    context: "الفريق جاهز لبدء التركيب يوم الأحد، واعتماد المخططات شرط للبدء. يحتاج منسق المشروع قرار الاعتماد بحلول ظهر الخميس لتأكيد الخطة.",
+    contextEn: "The crew is ready to install on Sunday. The drawings must be approved before work starts, and the coordinator needs a decision by Thursday at noon.",
+    prompt: "The site supervisor asks, “Can I confirm Sunday's installation with the crew?”",
+    options: [
+      {
+        text: "Please keep the crew on standby. Installation can start after the drawings are approved, and we need a decision by Thursday noon.",
+        feedback: "أوضحت شرط البدء، وأبقيت الفريق مستعدًا، وحددت الموعد الذي يحتاج فيه المشروع إلى القرار.",
+        feedbackEn: "You clarified what must happen before work starts, kept the crew available, and stated when the decision is needed.",
+      },
+      {
+        text: "Please confirm Sunday with the crew. I expect the approval to come through before then.",
+        feedback: "توقّع الاعتماد يساعد في التخطيط المبدئي. تأكيد التركيب قبل صدور الاعتماد قد يجعل الفريق يستعد لموعد يتغير.",
+        feedbackEn: "Expected approval is useful for planning. Confirming Sunday before approval comes through could leave the crew preparing for a date that may change.",
+      },
+      {
+        text: "Let's hold the installation until the drawings are approved.",
+        feedback: "احترمت شرط الاعتماد. أضف موعد القرار المطلوب، وما ينبغي للفريق فعله إلى أن يصل.",
+        feedbackEn: "You respected the approval requirement. Add the decision deadline and tell the crew what to do while they wait.",
+      },
+    ],
+    correctIndex: 0,
+    model: "Let's keep the crew available without confirming the start. We need drawing approval by Thursday noon to proceed on Sunday.",
+    translation: "خلّونا نبقي فريق التركيب متاحًا من دون تأكيد موعد البدء. نحتاج اعتماد المخططات بحلول ظهر الخميس حتى نبدأ يوم الأحد.",
+    takeaway: "فرّق بين جاهزية الفريق والإذن ببدء العمل، وحدّد متى يلزم القرار.",
+    takeawayEn: "Distinguish crew readiness from approval to start, and state when you need the decision.",
+    phraseId: "progress-04",
+    templateId: "approval-request",
+  },
+  {
+    id: "scope-change",
+    title: "طلب إضافة خارج نطاق العمل",
+    titleEn: "A request to add to the scope",
+    context: "طُلبت إضافة نقطتي شبكة إلى خطة تجهيز قاعة تدريب. يمكن تنفيذ الإضافة، لكن أثرها على التكلفة والموعد يحتاج إلى مراجعة.",
+    contextEn: "Someone asks for two additional network outlets in a training room. The work is feasible. The team still needs to assess the cost and schedule impact.",
+    prompt: "A stakeholder asks, “Can you add the two network points to the current work order?”",
+    options: [
+      {
+        text: "Yes, I'll ask the team to add both points and check the cost afterward.",
+        feedback: "أجبت بسرعة وبأسلوب متعاون. بدء التنفيذ قبل تقدير الأثر قد يضيف تكلفة أو يؤخر أعمالًا أخرى.",
+        feedbackEn: "Your response is cooperative. Starting before the review could add costs or delay other work.",
+      },
+      {
+        text: "The points aren't in the current scope. Please send me the details in writing.",
+        feedback: "وثّقت حدود النطاق وطلبت التفاصيل. أضف الخطوة التي تلي الطلب ومتى سيعرف صاحب الطلب أثر التغيير.",
+        feedbackEn: "You identified the scope boundary and asked for details. Tell the requester what you will do with those details and when they can expect an estimate.",
+      },
+      {
+        text: "Please share both locations. I'll assess the cost and schedule impact by tomorrow, then we can decide whether to proceed.",
+        feedback: "طلبت معلومة يحتاجها الفريق، وحددت موعدًا لتقييم الأثر، وتركت قرار التنفيذ إلى ما بعد المراجعة.",
+        feedbackEn: "You asked for information the team needs, gave a deadline for the estimate, and left the decision until after the review.",
+      },
+    ],
+    correctIndex: 2,
+    model: "Could you confirm the two locations? I'll review the cost and schedule impact by tomorrow so we can decide whether to add them.",
+    translation: "هل يمكنك تأكيد الموقعين؟ سأراجع الأثر على التكلفة والجدول بحلول الغد حتى نقرر إذا كنا سنضيف النقطتين.",
+    takeaway: "رحّب بالطلب، وحدد تفاصيله وموعد مراجعة أثره قبل الالتزام بالتنفيذ.",
+    takeawayEn: "Acknowledge the request, confirm the details, and say when you will assess the impact before anyone commits to the work.",
+    phraseId: "schedule-03",
+    templateId: "scope-review",
+  },
+  {
+    id: "qa-handover",
+    title: "التسليم وفيه بند فحص مفتوح",
+    titleEn: "One check remains before handover",
+    context: "اكتمل تركيب أجهزة قاعة تدريب، ولا يزال اختبار الاتصال النهائي متبقيًا. يستطيع الفريق إجراء الاختبار صباح الغد.",
+    contextEn: "Equipment installation in a training room is complete. The team can run the final network test tomorrow morning.",
+    prompt: "The facilities lead asks, “Can we mark the room as handed over today?”",
+    options: [
+      {
+        text: "Installation is complete, so let's mark the room as handed over and finish the test tomorrow.",
+        feedback: "أوضحت أن التركيب اكتمل، لكن إقفال التسليم الآن قد يوحي بأن اختبار الاتصال أُنجز.",
+        feedbackEn: "You stated that installation is complete. Marking the room as handed over today could give the impression that the network test has already passed.",
+      },
+      {
+          text: "Installation is complete. We'll run the final network test tomorrow morning and confirm handover if it passes.",
+        feedback: "فرّقت بين اكتمال التركيب وإقفال التسليم، وذكرت الاختبار المتبقي وشرط تأكيد التسليم.",
+        feedbackEn: "You distinguished installation from handover, named the remaining test, and explained when handover can be confirmed.",
+      },
+      {
+        text: "We still have a test to run, so I'll follow up after we check the room.",
+        feedback: "أشرت إلى أن التسليم يحتاج فحصًا. تسمية الاختبار وإعطاء موعد التحقق يساعدان فريق المرافق على التخطيط.",
+        feedbackEn: "You flagged the remaining check. Naming the test and giving its scheduled time would help the facilities team plan.",
+      },
+    ],
+    correctIndex: 1,
+    model: "Installation is complete, and the final network test is still pending. We'll run it tomorrow morning and confirm handover once it passes.",
+    translation: "اكتمل تجهيز القاعة، لكن اختبار الاتصال النهائي لا يزال متبقيًا. سنجريه صباح الغد ونؤكد التسليم بعد اجتيازه.",
+    takeaway: "اذكر البند المتبقي وموعد فحصه، واربط تأكيد التسليم بشرط واضح.",
+    takeawayEn: "Name the outstanding check, say when it will happen, and explain what must pass before handover.",
+    phraseId: "actions-02",
+    templateId: "handover-check",
+  },
+  {
+    id: "meeting-disagreement",
+    title: "الاختلاف حول ترتيب أعمال الموقع",
+    titleEn: "Disagreeing on the work sequence",
+    context: "يقترح زميلك تنفيذ الأعمال في مبنيين في الوقت نفسه. المشرف الفني متاح في مبنى واحد في كل مرة، ويمكن تنفيذ الأعمال على مراحل.",
+    contextEn: "A teammate proposes working in two buildings at once. The technical supervisor can cover one building at a time, and the work can be done in phases.",
+    prompt: "A teammate says, “We should start work in both buildings at the same time.” How would you respond?",
+    options: [
+      {
+        text: "I see the time benefit. With one supervisor, could we compare parallel and phased work before deciding?",
+        feedback: "اعترفت بفائدة الاقتراح، وذكرت قيد الإشراف، وطلبت مقارنة خيارين على أساس عملي.",
+        feedbackEn: "You acknowledged the benefit, explained the supervision constraint, and asked the team to compare two practical options.",
+      },
+      {
+        text: "I prefer to work in phases, so let's go with that.",
+        feedback: "طرحت بديلًا واضحًا. شرح قيد الإشراف يعطي الفريق أساسًا للمقارنة بدل أن يبدو القرار تفضيلًا شخصيًا.",
+        feedbackEn: "You offered a clear alternative. Explain the supervision constraint so the team has a reason to compare the two plans.",
+      },
+      {
+        text: "Let's start in both buildings and review the supervisor's availability after the first week.",
+        feedback: "حددت موعدًا للمراجعة، لكن الإشراف مطلوب من بداية العمل. الأفضل تقييم قدرة المشرف قبل اعتماد التنفيذ المتزامن.",
+        feedbackEn: "You set a review date. Since both sites need supervision from day one, check the supervisor's availability before agreeing to start them together.",
+      },
+    ],
+    correctIndex: 0,
+    model: "I understand the schedule benefit. With one supervisor, could we compare the timelines and supervision needs for both options?",
+    translation: "أتفهم فائدة الاقتراح للجدول الزمني. في ظل وجود مشرف واحد، هل يمكننا مقارنة مدة التنفيذ واحتياجات الإشراف في كلا الخيارين؟",
+    takeaway: "اعترف بفائدة الرأي الآخر، واذكر سبب التحفظ، واقترح معيارًا مشتركًا للمقارنة.",
+    takeawayEn: "Recognize what the other proposal does well, explain your concern, and suggest a fair way to compare the options.",
+    phraseId: "alternatives-03",
+    templateId: "options-comparison",
+  },
+  {
+    id: "progress-update",
+    title: "ملخص حالة المشروع للإدارة",
+    titleEn: "A quick update for your manager",
+    context: "اكتملت مراجعة التصميم، ولا يزال رد المورّد على المواصفات متبقيًا. ردّه متوقع يوم الأربعاء، وبعده يمكن تأكيد موعد التوريد.",
+    contextEn: "The design review is complete. The supplier is expected to respond to the specifications by Wednesday. The team can confirm the delivery date once the reply arrives.",
+    prompt: "Your manager says, “Give me a brief progress update and tell me what happens next.”",
+    options: [
+      {
+        text: "The design review is complete, and the team is working through the remaining items.",
+        feedback: "بدأت بإنجاز واضح. حدّد البند المعلق ومتى يتوقع الفريق حسمه حتى يفيد التحديث في اتخاذ القرار.",
+        feedbackEn: "You opened with a clear milestone. Name the outstanding item and say when you expect it to be resolved.",
+      },
+      {
+        text: "The supplier should respond on Wednesday, so delivery is on track.",
+        feedback: "توقيت الرد مفيد، لكن بقاء موعد التوريد غير مؤكد. اذكر إنجاز المراجعة وحدّد كيف ومتى ستؤكد الموعد.",
+        feedbackEn: "The expected reply date is useful, while the delivery date is still open. Mention the completed review and explain when you can confirm delivery.",
+      },
+      {
+        text: "Design review is complete. We expect the supplier's reply by Wednesday, and I'll confirm the delivery date after that.",
+        feedback: "بدأت بالمنجز، وذكرت ما ينتظره الفريق ومتى يتوقعه، ووضّحت الإجراء التالي دون تأكيد أمر لم يُحسم.",
+        feedbackEn: "You started with the completed work, gave a date for the expected reply, and explained how you will confirm delivery.",
+      },
+    ],
+    correctIndex: 2,
+    model: "The design review is complete. We expect the supplier's reply by Wednesday, and I'll confirm the delivery date once we have it.",
+    translation: "اكتملت مراجعة التصميم. نتوقع ردّ المورّد يوم الأربعاء، وسأؤكد موعد التوريد بعد وصول الرد.",
+    takeaway: "رتّب تحديثك المختصر حسب ما أُنجز، وما تبقّى، والخطوة التالية.",
+    takeawayEn: "Keep a short update in this order: what is complete, what is pending, and what happens next.",
+    phraseId: "progress-06",
+    templateId: "weekly-update",
+  },
+];
+
+const emailTemplates = [
+  {
+    id: "delay-update",
+    title: "إبلاغ الفريق بتأخر التوريد",
+    titleEn: "Notify the team about a delivery delay",
+    purpose: "اشرح التأخير وما يمكن إنجازه أثناء الانتظار، وحدد موعد التحديث القادم.",
+    purposeEn: "Explain the delay, say what work can continue, and give the time of the next update.",
+    subject: "Schedule update for {item}",
+    body: `Hello team,
+
+Delivery of {item} is currently {delay} behind schedule. The team can continue {work} while we wait.
+
+I will confirm the impact on {milestone} by {updateTime}.
+
+Best regards`,
+    fields: [
+      { key: "item", label: "العنصر المتأخر", labelEn: "Delayed item", placeholder: "مثال: the electrical panel", example: "the electrical panel" },
+      { key: "delay", label: "مدة التأخير", labelEn: "Length of delay", placeholder: "مثال: three days", example: "three days" },
+      { key: "work", label: "الأعمال المتاحة", labelEn: "Work that can continue", placeholder: "مثال: site preparation", example: "site preparation" },
+      { key: "milestone", label: "الموعد الذي قد يتأثر", labelEn: "Milestone that may be affected", placeholder: "مثال: the scheduled test", example: "the scheduled test" },
+      { key: "updateTime", label: "موعد التحديث", labelEn: "Next update time", placeholder: "مثال: noon tomorrow", example: "noon tomorrow" },
+    ],
+    tone: "مهني ومباشر",
+    toneEn: "Professional and direct",
+  },
+  {
+    id: "approval-request",
+    title: "طلب اعتماد قبل البدء",
+    titleEn: "Request approval before work starts",
+    purpose: "اطلب قرار الاعتماد في الوقت اللازم لتأكيد بدء العمل.",
+    purposeEn: "Set a deadline for the approval decision so the team can confirm its start date.",
+    subject: "Approval requested for {item}",
+    body: `Hello,
+
+Could you please approve {item} or send your comments by {deadline}? We need approval before we can start {activity} on {startDay}.
+
+Please let me know if you need any additional information to make the decision.
+
+Best regards`,
+    fields: [
+      { key: "item", label: "العنصر المطلوب اعتماده", labelEn: "Item for approval", placeholder: "مثال: the installation drawings", example: "the installation drawings" },
+      { key: "deadline", label: "آخر وقت للرد", labelEn: "Response deadline", placeholder: "مثال: Thursday at noon", example: "Thursday at noon" },
+      { key: "activity", label: "العمل المرتبط بالاعتماد", labelEn: "Work awaiting approval", placeholder: "مثال: equipment installation", example: "equipment installation" },
+      { key: "startDay", label: "موعد البدء المقترح", labelEn: "Proposed start date", placeholder: "مثال: Sunday", example: "Sunday" },
+    ],
+    tone: "مهذب وواضح",
+    toneEn: "Polite and clear",
+  },
+  {
+    id: "scope-review",
+    title: "متابعة طلب تغيير النطاق",
+    titleEn: "Follow up on a scope change",
+    purpose: "اجمع التفاصيل وحدد موعد تقديم أثر التغيير حتى يستطيع الفريق اتخاذ القرار.",
+    purposeEn: "Request the missing details and set a date for the impact estimate so the team can decide.",
+    subject: "Review of the request to add {change}",
+    body: `Hello,
+
+Thanks for requesting the addition of {change}. Could you please confirm {details}?
+
+I will share the estimated cost and schedule impact by {deadline}. Once we review the estimate, we can decide whether to include the change in the work order.
+
+Best regards`,
+    fields: [
+      { key: "change", label: "التغيير المطلوب", labelEn: "Requested change", placeholder: "مثال: two network points", example: "two network points" },
+      { key: "details", label: "التفاصيل المطلوبة", labelEn: "Details to confirm", placeholder: "مثال: the location of each point", example: "the location of each point" },
+      { key: "deadline", label: "موعد تقديم التقدير", labelEn: "Estimate deadline", placeholder: "مثال: noon tomorrow", example: "noon tomorrow" },
+    ],
+    tone: "تعاوني",
+    toneEn: "Collaborative",
+  },
+  {
+    id: "handover-check",
+    title: "تحديث حالة الفحص والتسليم",
+    titleEn: "Give a handover readiness update",
+    purpose: "ميّز بين الأعمال المكتملة والفحص المتبقي قبل إعلان التسليم.",
+    purposeEn: "Report the work that is complete and the remaining check required before handover.",
+    subject: "Handover readiness for {area}",
+    body: `Hello team,
+
+Installation is complete in {area}. The remaining check is {check}, which is scheduled for {testTime}.
+
+{owner} will share the result after the check. We will confirm handover once the check passes.
+
+Best regards`,
+    fields: [
+      { key: "area", label: "المكان المراد تسليمه", labelEn: "Area for handover", placeholder: "مثال: the training room", example: "the training room" },
+      { key: "check", label: "الفحص المتبقي", labelEn: "Remaining check", placeholder: "مثال: the network connectivity test", example: "the network connectivity test" },
+      { key: "testTime", label: "وقت الفحص", labelEn: "Scheduled test time", placeholder: "مثال: tomorrow morning", example: "tomorrow morning" },
+      { key: "owner", label: "المسؤول عن مشاركة النتيجة", labelEn: "Person responsible for sharing the result", placeholder: "مثال: The site lead", example: "The site lead" },
+    ],
+    tone: "واضح ودقيق",
+    toneEn: "Clear and precise",
+  },
+  {
+    id: "options-comparison",
+    title: "طلب مقارنة خيارين بعد الاجتماع",
+    titleEn: "Ask the team to compare two options",
+    purpose: "تابع اختلاف الرأي بطلب مقارنة واضحة تساعد الفريق على الاختيار.",
+    purposeEn: "Follow up after a disagreement by asking the team to compare the options before choosing a plan.",
+    subject: "Comparing work plans for {activity}",
+    body: `Hello team,
+
+Thank you for discussing {activity}. We have two options: {firstOption} or {secondOption}.
+
+Could you send your assessment of the schedule and supervision needs for both options by {deadline}? We can review the comparison together before choosing a plan.
+
+Best regards`,
+    fields: [
+      { key: "activity", label: "العمل محل النقاش", labelEn: "Work under discussion", placeholder: "مثال: installation across both buildings", example: "installation across both buildings" },
+      { key: "firstOption", label: "الخيار الأول", labelEn: "First option", placeholder: "مثال: start in both buildings together", example: "start in both buildings together" },
+      { key: "secondOption", label: "الخيار الثاني", labelEn: "Second option", placeholder: "مثال: complete the work in phases", example: "complete the work in phases" },
+      { key: "deadline", label: "موعد إرسال المقارنة", labelEn: "Comparison deadline", placeholder: "مثال: Thursday afternoon", example: "Thursday afternoon" },
+    ],
+    tone: "تعاوني ومحايد",
+    toneEn: "Collaborative and neutral",
+  },
+  {
+    id: "weekly-update",
+    title: "تحديث مختصر عن تقدم المشروع",
+    titleEn: "Send a brief project update",
+    purpose: "أرسل موجزًا يذكر ما اكتمل، وما ينتظره الفريق، ومتى يصدر التحديث التالي.",
+    purposeEn: "Summarize what is complete, what the team is waiting for, and when the next update will come.",
+    subject: "Progress update for {project}",
+    body: `Hello team,
+
+This week we completed {completed}. We are waiting for {pending}, which we expect by {expectedDay}.
+
+Once we have that, we can {nextStep}. I will share an update after that step.
+
+Best regards`,
+    fields: [
+      { key: "project", label: "اسم المشروع", labelEn: "Project name", placeholder: "مثال: Training Room Setup", example: "Training Room Setup" },
+      { key: "completed", label: "الأعمال المكتملة", labelEn: "Completed work", placeholder: "مثال: the design review", example: "the design review" },
+      { key: "pending", label: "ما ينتظره الفريق", labelEn: "What the team is waiting for", placeholder: "مثال: the supplier's response", example: "the supplier's response" },
+      { key: "expectedDay", label: "وقت الاستلام المتوقع", labelEn: "Expected response date", placeholder: "مثال: Wednesday", example: "Wednesday" },
+      { key: "nextStep", label: "الخطوة التالية", labelEn: "Next step", placeholder: "مثال: confirm the delivery date", example: "confirm the delivery date" },
+    ],
+    tone: "موجز ومهني",
+    toneEn: "Brief and professional",
+  },
+];
+
+
+const { categories, phrases } = phraseCatalog;
+const phraseById = new Map(phrases.map(phrase => [phrase.id, phrase]));
+const app = document.querySelector('#app');
+const notice = document.querySelector('#notice');
+const storageKey = 'masarsa_public_preview_v1';
+const routes = ['home', 'phrases', 'practice', 'emails', 'review', 'plans'];
+const featured = scenarios.find(scenario => scenario.phraseId === 'schedule-01') || scenarios[0];
+const sample = phraseById.get(featured.phraseId);
+const format = new Intl.NumberFormat('ar-SA');
+const arabic = number => format.format(number);
+const proposedPlans = [
+  { id: 'monthly', title: 'شهري', titleEn: 'Monthly', price: 19.99, period: 'شهريًا' },
+  { id: 'annual', title: 'سنوي', titleEn: 'Annual', price: 119.99, period: 'سنويًا' },
+];
+const money = new Intl.NumberFormat('ar-SA', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+const annualSaving = Math.round((1 - proposedPlans[1].price / (12 * proposedPlans[0].price)) * 100);
+const freePhraseIds = new Set(categories.map(category =>
+  category.id === sample.categoryId ? sample.id : phrases.find(phrase => phrase.categoryId === category.id).id));
+const daysBetweenReviews = [1, 3, 7, 14];
+const day = 24 * 60 * 60 * 1000;
+const progress = loadProgress();
+let currentTrack;
+let announcementTimer;
+let filter = { category: 'all', search: '' };
+let previewPlan;
+let returnFromPlans;
+
+function loadProgress() {
+  const empty = { cards: {}, attempts: {} };
+  try {
+    const saved = JSON.parse(localStorage.getItem(storageKey));
+    if (!saved || typeof saved !== 'object') return empty;
+    return { cards: saved.cards || {}, attempts: saved.attempts || {} };
+  } catch {
+    return empty;
+  }
+}
+
+function saveProgress() {
+  try {
+    localStorage.setItem(storageKey, JSON.stringify(progress));
+    return true;
+  } catch {
+    tell('حُفظ تقدمك لهذه الجلسة. التخزين على هذا الجهاز غير متاح.');
+    return false;
+  }
+}
+
+function esc(value) {
+  return String(value ?? '').replace(/[&<>"']/g, character => ({
+    '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;',
+  })[character]);
+}
+
+function normalize(value) {
+  return value.toLowerCase().normalize('NFKD').replace(/\p{M}/gu, '')
+    .replace(/ـ/g, '').replace(/[أإآٱ]/g, 'ا').replace(/ى/g, 'ي').trim();
+}
+
+function tell(message) {
+  clearTimeout(announcementTimer);
+  notice.textContent = message;
+  announcementTimer = setTimeout(() => { notice.textContent = ''; }, 4000);
+}
+
+function button(label, action, id, style = '') {
+  return `<button type="button" class="button ${style}" data-action="${action}" data-id="${esc(id)}">${esc(label)}</button>`;
+}
+
+function enLine(text, style = '') {
+  return text ? `<p class="en-line ${style}" lang="en" dir="ltr">${esc(text)}</p>` : '';
+}
+
+function view(title, intro, body, back, titleEn) {
+  return `<section class="page">
+    ${back ? `<a class="back" href="${back.href}">↶ ${back.label}</a>` : ''}
+    <h1>${title}</h1>${enLine(titleEn, 'page-en')}<p class="page-intro">${intro}</p>${body}
+  </section>`;
+}
+
+function planTag(isFree) {
+  return isFree ? '<span class="tag free-tag" lang="en">Free</span>' : '<span class="tag" lang="en">Plus</span>';
+}
+
+function canOpenPhrase(id) {
+  return Boolean(previewPlan) || freePhraseIds.has(id);
+}
+
+function accessCard() {
+  return `<article class="card access-card">
+    <h2>هذا التدريب ضمن <bdi lang="en">MASARSA Plus</bdi></h2>
+    <p>شاهد الخطط، أو جرّب موقف تأخر المشروع مجانًا مع الجملة والإيميل.</p>
+    <div class="actions"><a class="button primary" href="#plans">شاهد الخطط</a>
+    <a class="button outline" href="#practice/${esc(featured.id)}">ابدأ التدريب المجاني</a></div>
+  </article>`;
+}
+
+function lockedView(title, titleEn, intro, back) {
+  returnFromPlans = location.hash;
+  return view(esc(title), esc(intro), accessCard(), back, titleEn);
+}
+
+function plans() {
+  const planCards = proposedPlans.map(plan => `<article class="card plan-card">
+    <div class="split-heading"><h2>${plan.title}</h2><span class="tag" lang="en">${plan.titleEn}</span></div>
+    <p class="plan-price">${money.format(plan.price)} ريال <small>${plan.period}</small></p>
+    ${plan.id === 'annual' ? `<p class="plan-saving">توفير نحو ${arabic(annualSaving)}٪ مقارنة بـ١٢ دفعة شهرية</p>` : '<p class="muted">دفعة واحدة كل شهر</p>'}
+    ${button(`جرّب عرض الخطة ${plan.id === 'monthly' ? 'الشهرية' : 'السنوية'}`, 'preview-plan', plan.id, plan.id === 'annual' ? 'primary' : 'outline')}
+  </article>`);
+  return view('الخطط', 'الأسعار مقترحة للتجربة. تقدر تفتح محتوى Plus هنا بدون دفع أو بيانات بطاقة.', `
+    <div class="access-comparison">
+      <article class="card"><h2>الوصول المجاني <bdi class="tag free-tag" lang="en">Free</bdi></h2>
+      <p>${arabic(freePhraseIds.size)} جمل مسموعة، ومحاكاة تأخر المشروع كاملة، وقالب المتابعة ومراجعة الجمل المحفوظة.</p>
+      <a class="button outline" href="#practice/${esc(featured.id)}">ابدأ مجانًا</a></article>
+      <article class="card access-card"><h2>المحتوى الكامل <bdi class="tag" lang="en">Plus</bdi></h2>
+      <p>${arabic(phrases.length)} جملة، و${arabic(scenarios.length)} محاكاة، و${arabic(emailTemplates.length)} قوالب. الشهري والسنوي يفتحان نفس المحتوى.</p>
+      ${previewPlan ? `<p class="plan-saving">عرض ${esc(proposedPlans.find(plan => plan.id === previewPlan).title)} مفعّل على هذه المعاينة.</p>${button('ارجع للوصول المجاني', 'preview-free', '', 'outline')}` : ''}</article>
+    </div>
+    <div class="plan-grid">${planCards.join('')}</div>`, { href: '#home', label: 'الرئيسية' }, 'Free & Plus');
+}
+
+function home() {
+  const sections = [
+    ['phrases', '❝', 'جمل الاجتماعات', 'Meeting Phrases', `${arabic(phrases.length)} جملة بالصوت والترجمة، مرتبة حسب الموقف.`],
+    ['practice', '▷', 'محاكاة المواقف', 'Work Scenarios', 'جرّب ردك على سؤال قد يجيك في اجتماع حقيقي.'],
+    ['emails', '✉', 'قوالب الإيميلات', 'Email Templates', 'عدّل قالبًا بالإنجليزية وانسخه لمتابعة العمل.'],
+    ['review', '↻', 'مراجعتي', 'My Review', 'ارجع إلى الجمل المحفوظة واختبر نفسك.'],
+  ];
+  return `<section class="hero">
+    <div><p class="eyebrow"><bdi lang="en">Workplace English</bdi> · للاجتماعات ولغة المشاريع</p>
+    <h1>جهّز كلامك لاجتماعك القادم بالإنجليزي</h1>
+    <p class="lead">اسمع جملة تناسب الموقف، تدرّب على ردك، ثم اكتب متابعة واضحة.</p>
+    <a class="button primary" href="#practice/${esc(featured.id)}">جرّب موقف تأخر المشروع مجانًا ←</a></div>
+    <aside class="hero-example" aria-label="جملة للتجربة">
+      <span class="quote-icon" aria-hidden="true">“</span>
+      <p class="english" lang="en">${esc(sample.en)}</p>
+      <p class="translation">${esc(sample.ar)}</p>${button('▶ استمع للجملة', 'listen', sample.id, 'outline')}
+    </aside>
+  </section>
+  <section><div class="section-head"><h2>وش تحتاج اليوم؟</h2></div>
+    <div class="tiles">${sections.map(([id, symbol, title, titleEn, description]) =>
+      `<a href="#${id}" class="tile"><span class="tile-symbol" aria-hidden="true">${symbol}</span><h3>${title}</h3><span class="tile-en" lang="en" dir="ltr">${titleEn}</span><p>${description}</p></a>`).join('')}
+    </div>
+  </section>`;
+}
+
+function saveButton(id) {
+  const saved = Boolean(progress.cards[id]);
+  return `<button type="button" class="button outline" data-action="save" data-id="${esc(id)}" aria-pressed="${saved}">${saved ? '★ محفوظة' : '☆ احفظ للمراجعة'}</button>`;
+}
+
+function phraseCard(phrase) {
+  const category = categories.find(item => item.id === phrase.categoryId);
+  return `<article class="card">
+    <div class="actions"><span class="tag">${esc(category.nameAr)}</span>${planTag(freePhraseIds.has(phrase.id))}</div>
+    ${enLine(category.nameEn)}
+    <p class="phrase-en english" lang="en">${esc(phrase.en)}</p>
+    <p class="translation">${esc(phrase.ar)}</p>
+    <p class="hint"><bdi lang="en">When to use it</bdi> · ${esc(phrase.hintAr)}</p>
+    <div class="actions">${button('▶ استمع', 'listen', phrase.id)}${button('نسخ الجملة', 'copy-phrase', phrase.id, 'outline')}${saveButton(phrase.id)}</div>
+  </article>`;
+}
+
+function phraseLibrary(id) {
+  const selected = phraseById.get(id);
+  if (selected) {
+    const back = { href: '#phrases', label: 'كل الجمل' };
+    if (!canOpenPhrase(id)) return lockedView('جملة للاجتماع', 'Meeting Phrase', 'يمكنك استعراض الجمل المتاحة في المكتبة.', back);
+    return view('جملة للاجتماع', 'اسمع الجملة وكرّرها قبل استخدامها في الاجتماع.', phraseCard(selected), back, 'Meeting Phrase');
+  }
+  const chips = [{ id: 'all', nameAr: 'الكل', nameEn: 'All' }, ...categories].map(group =>
+    `<button class="button" type="button" data-action="filter" data-id="${esc(group.id)}" aria-pressed="${group.id === filter.category}">
+      <span>${esc(group.nameAr)}</span><span class="chip-en" lang="en" dir="ltr">${esc(group.nameEn)}</span>
+    </button>`).join('');
+  return view('جمل الاجتماعات', 'ابحث عن جملة أو اختر موقف الاجتماع للاستماع والنطق.',
+    `${enLine('Search for a phrase or choose a meeting situation to listen and practice speaking.', 'phrase-guide')}
+     <label for="phrase-search">ابحث بالعربي أو الإنجليزي <span class="search-en" lang="en" dir="ltr">Search in Arabic or English</span></label>
+     <input id="phrase-search" type="search" value="${esc(filter.search)}" placeholder="مثل: موعد التسليم أو recovery plan">
+     <div class="chips" aria-label="تصفية حسب الموقف">${chips}</div>
+     <p class="phrase-tally muted" aria-live="polite" aria-atomic="true"><span id="phrase-count"></span><span id="phrase-count-en" lang="en" dir="ltr"></span></p>
+     <div id="phrase-results"></div>`, undefined, 'Meeting Phrases');
+}
+
+function renderPhraseResults() {
+  const target = document.querySelector('#phrase-results');
+  if (!target) return;
+  stopAudio();
+  const query = normalize(filter.search);
+  const visible = phrases.filter(phrase =>
+    canOpenPhrase(phrase.id) &&
+    (filter.category === 'all' || phrase.categoryId === filter.category) &&
+    normalize(`${phrase.en} ${phrase.ar} ${phrase.hintAr}`).includes(query));
+  const available = previewPlan ? phrases.length : freePhraseIds.size;
+  document.querySelector('#phrase-count').textContent = `عرض ${arabic(visible.length)} من أصل ${arabic(available)} من الجمل المتاحة`;
+  document.querySelector('#phrase-count-en').textContent = `Showing ${visible.length} of ${available} available phrases`;
+  const content = visible.length ? visible.map(phraseCard).join('') : '<p class="card">ما لقينا جملة مطابقة. جرّب كلمة ثانية أو اختر «الكل».</p>';
+  target.innerHTML = content + (previewPlan ? '' : `<p class="more-content"><a class="button outline" href="#plans">شاهد خطة المكتبة الكاملة</a></p>`);
+}
+
+function practice(id) {
+  const scenario = scenarios.find(item => item.id === id);
+  if (!scenario) {
+    return view('محاكاة المواقف', 'اختر موقفًا، جاوب عن سؤال الاجتماع، وشوف كيف تحسّن ردك.',
+      scenarios.map(item => `<a class="card list-link" href="#practice/${esc(item.id)}">
+        <div class="split-heading"><h2>${esc(item.title)}</h2>${planTag(item.id === featured.id)}</div>${enLine(item.titleEn)}
+        <p class="muted">${esc(item.context)}</p><p class="action-text">${previewPlan || item.id === featured.id ? 'ابدأ التمرين ←' : 'اطّلع على الموقف ←'}</p></a>`).join(''), undefined, 'Work Scenarios');
+  }
+  const back = { href: '#practice', label: 'كل المواقف' };
+  if (!previewPlan && id !== featured.id) return lockedView(scenario.title, scenario.titleEn, scenario.context, back);
+  return view(esc(scenario.title), esc(scenario.context), `<article class="card">
+    ${enLine(scenario.contextEn, 'context-en')}
+    <h2>وش بتقول في الاجتماع؟</h2>
+    <p class="english prompt" lang="en">${esc(scenario.prompt)}</p>
+    <div id="choices">${scenario.options.map((option, index) =>
+      `<button type="button" class="choice" lang="en" data-action="answer" data-id="${esc(id)}" data-choice="${index}" aria-pressed="false">${esc(option.text)}</button>`).join('')}</div>
+    <div id="scenario-feedback"></div>
+  </article>`, back, scenario.titleEn);
+}
+
+function answer(id, index) {
+  const scenario = scenarios.find(item => item.id === id);
+  if (!scenario || !scenario.options[index]) return;
+  const correct = index === scenario.correctIndex;
+  const previous = progress.attempts[id];
+  progress.attempts[id] = { count: (previous?.count || 0) + 1, correct: correct || Boolean(previous?.correct) };
+  saveProgress();
+  document.querySelectorAll('#choices button').forEach((choice, choiceIndex) => {
+    choice.setAttribute('aria-pressed', String(choiceIndex === index));
+    choice.disabled = true;
+  });
+  const feedback = document.querySelector('#scenario-feedback');
+  feedback.innerHTML = `<div class="feedback ${correct ? 'good' : ''}">
+    <h3 tabindex="-1">${correct ? 'رد مناسب للموقف' : 'كيف تخلي ردك أوضح؟'}</h3>
+    <p>${esc(scenario.options[index].feedback)}</p>
+    ${enLine(scenario.options[index].feedbackEn)}
+  </div>
+  <h3>صياغة نموذجية <span class="tile-en" lang="en">Model answer</span></h3><p class="english" lang="en">${esc(scenario.model)}</p>
+  <p class="translation">${esc(scenario.translation)}</p><p><b>القاعدة:</b> ${esc(scenario.takeaway)}</p>${enLine(scenario.takeawayEn)}
+  <div class="actions">
+    ${button('أعد المحاولة', 'retry', id, 'outline')}
+    <a class="button outline" href="#phrases/${esc(scenario.phraseId)}">اسمع جملة مرتبطة</a>
+    <a class="button primary" href="#emails/${esc(scenario.templateId)}">افتح إيميل المتابعة ←</a>
+  </div>${id === featured.id && !previewPlan ? '<p><a class="secondary-link" href="#plans">شاهد الخطط لتجربة بقية المواقف</a></p>' : ''}`;
+  feedback.querySelector('h3').focus();
+}
+
+function emails(id) {
+  const template = emailTemplates.find(item => item.id === id);
+  if (!template) {
+    return view('قوالب الإيميلات', 'اختر سبب الرسالة وعدّل تفاصيلها بالإنجليزي ثم انسخها.',
+      emailTemplates.map(item => `<a class="card list-link" href="#emails/${esc(item.id)}"><div class="split-heading"><h2>${esc(item.title)}</h2>${planTag(item.id === featured.templateId)}</div>${enLine(item.titleEn)}<p class="muted">${esc(item.purpose)}</p><p class="action-text">${previewPlan || item.id === featured.templateId ? 'افتح القالب ←' : 'اطّلع على القالب ←'}</p></a>`).join(''), undefined, 'Email Templates');
+  }
+  const back = { href: '#emails', label: 'كل القوالب' };
+  if (!previewPlan && id !== featured.templateId) return lockedView(template.title, template.titleEn, template.purpose, back);
+  return view(esc(template.title), esc(template.purpose), `<article class="card">
+    ${enLine(template.purposeEn, 'context-en')}
+    <h2>عدّل تفاصيل الإيميل</h2>
+    <div class="inputs">${template.fields.map(field => `<div><label for="mail-${esc(field.key)}">${esc(field.label)} <span class="tile-en" lang="en" dir="ltr">${esc(field.labelEn)}</span></label><input type="text" id="mail-${esc(field.key)}" data-field="${esc(field.key)}" dir="ltr" autocomplete="off" value="${esc(field.example)}" placeholder="${esc(field.placeholder)}" maxlength="180"></div>`).join('')}</div>
+    <div class="actions">${button('نسخ الإيميل', 'copy-mail', template.id, 'primary')}${button('إرجاع المثال', 'reset-mail', template.id, 'outline')}</div>
+  </article><article class="card mail" aria-label="معاينة الرسالة" lang="en"><b id="mail-subject"></b><p id="mail-body" class="mail-body"></p></article>`,
+  back, template.titleEn);
+}
+
+function draft(template) {
+  const material = Object.fromEntries(template.fields.map(field => {
+    const value = document.getElementById(`mail-${field.key}`).value.trim();
+    return [field.key, value || `[${field.placeholder || field.key}]`];
+  }));
+  const fill = source => source.replace(/\{([a-zA-Z0-9_]+)\}/g, (_, name) => material[name] ?? `[${name}]`);
+  return { subject: fill(template.subject), body: fill(template.body) };
+}
+
+function refreshDraft(id) {
+  const template = emailTemplates.find(item => item.id === id);
+  const subject = document.querySelector('#mail-subject');
+  if (!template || !subject) return;
+  const output = draft(template);
+  subject.textContent = `Subject: ${output.subject}`;
+  document.querySelector('#mail-body').textContent = output.body;
+}
+
+function review() {
+  const saved = phrases.filter(phrase => progress.cards[phrase.id]);
+  const accessible = saved.filter(phrase => canOpenPhrase(phrase.id));
+  const due = accessible.filter(phrase => progress.cards[phrase.id].due <= Date.now());
+  const practiced = scenarios.filter(scenario => progress.attempts[scenario.id]);
+  const reviewMessage = accessible.length ? 'أكملت مراجعتك اليوم. تقدر تتدرّب على جملك المحفوظة متى ما حبيت.'
+    : 'احفظ جملة متاحة من مكتبة الاجتماعات عشان تبدأ المراجعة.';
+  return view('مراجعتي', 'جملك المحفوظة والمواقف التي تمرّنت عليها. يُحفظ التقدّم على هذا الجهاز.', `
+    <section class="card"><div class="split-heading"><h2>المراجعة المستحقة</h2><span class="tag">${arabic(due.length)} اليوم</span></div>
+    ${due.length ? reviewCard(due[0]) : `<p class="muted">${reviewMessage}</p><a class="button" href="#phrases">تصفّح الجمل</a>`}</section>
+    ${saved.length ? `<section class="card"><h2>الجمل المحفوظة</h2><div class="stack">${saved.map(phrase => `<div class="split-heading"><a class="english" href="#phrases/${esc(phrase.id)}" lang="en">${esc(phrase.en)}</a>${button('إزالة', 'remove', phrase.id, 'outline')}</div>`).join('')}</div></section>` : ''}
+    ${practiced.length ? `<section class="card"><h2>مواقف تدرّبت عليها</h2><div class="stack">${practiced.map(scenario => `<p><a href="#practice/${esc(scenario.id)}">${esc(scenario.title)}</a></p>`).join('')}</div></section>` : ''}`, undefined, 'My Review');
+}
+
+function reviewCard(phrase) {
+  return `<p>${esc(phrase.ar)}</p>
+    ${button('اكشف الجملة بالإنجليزي', 'reveal', phrase.id)}
+    <div id="review-answer" hidden><p class="english phrase-en" lang="en">${esc(phrase.en)}</p>
+    <div class="actions">${button('▶ استمع', 'listen', phrase.id)}${button('تذكّرتها', 'remember', phrase.id, 'primary')}${button('أراجعها بكرة', 'again', phrase.id, 'outline')}</div></div>`;
+}
+
+function route() {
+  const [name, id] = location.hash.slice(1).split('/');
+  return { name: routes.includes(name) ? name : 'home', id };
+}
+
+function render({ focus = false, scroll = false } = {}) {
+  stopAudio();
+  const { name, id } = route();
+  if (name !== 'plans') returnFromPlans = undefined;
+  const screens = { home, phrases: phraseLibrary, practice, emails, review, plans };
+  app.innerHTML = screens[name](id);
+  document.querySelectorAll('[data-nav]').forEach(link => {
+    if (link.dataset.nav === name) link.setAttribute('aria-current', 'page');
+    else link.removeAttribute('aria-current');
+  });
+  if (name === 'phrases') renderPhraseResults();
+  if (name === 'emails') refreshDraft(id);
+  if (focus) {
+    const heading = app.querySelector('h1');
+    heading.tabIndex = -1;
+    heading.focus({ preventScroll: true });
+  }
+  if (scroll) window.scrollTo(0, 0);
+}
+
+function stopAudio() {
+  if (!currentTrack) return;
+  const { audio, button, label } = currentTrack;
+  currentTrack = undefined;
+  audio.pause();
+  button.textContent = label;
+}
+
+function listen(id, sourceButton) {
+  if (!phraseById.has(id) || !canOpenPhrase(id)) return;
+  if (currentTrack?.button === sourceButton) {
+    stopAudio();
+    return;
+  }
+  stopAudio();
+  const audio = new Audio(`meeting-phrases-audio-v2/${encodeURIComponent(id)}.mp3`);
+  const track = { audio, button: sourceButton, label: sourceButton.textContent };
+  currentTrack = track;
+  sourceButton.textContent = 'جارٍ التحميل…';
+  audio.addEventListener('playing', () => {
+    if (currentTrack === track) sourceButton.textContent = '◼ إيقاف';
+  });
+  audio.addEventListener('ended', () => { if (currentTrack === track) stopAudio(); }, { once: true });
+  const failed = () => {
+    if (currentTrack !== track) return;
+    stopAudio();
+    tell('تعذّر تشغيل المقطع. اضغط «استمع» للمحاولة مرة ثانية.');
+  };
+  audio.addEventListener('error', failed, { once: true });
+  try { audio.play()?.catch(failed); }
+  catch { failed(); }
+}
+
+async function copy(text, confirmation) {
+  try {
+    if (window.MasarsaClipboard) {
+      window.MasarsaClipboard.postMessage(text);
+      return;
+    }
+    await navigator.clipboard.writeText(text);
+    tell(confirmation);
+  } catch {
+    const selected = document.createElement('textarea');
+    selected.value = text;
+    selected.setAttribute('aria-label', 'النص جاهز للنسخ يدويًا');
+    selected.className = 'card clipboard-fallback';
+    app.querySelector('.clipboard-fallback')?.remove();
+    app.append(selected);
+    selected.scrollIntoView({ block: 'center' });
+    selected.select();
+    tell('النص محدد للنسخ اليدوي.');
+  }
+}
+
+app.addEventListener('click', event => {
+  const control = event.target.closest('button[data-action]');
+  if (!control) return;
+  const { action, id, choice } = control.dataset;
+  const phrase = phraseById.get(id);
+  const template = emailTemplates.find(item => item.id === id);
+  switch (action) {
+    case 'preview-plan': {
+      const plan = proposedPlans.find(option => option.id === id);
+      if (!plan) return;
+      previewPlan = plan.id;
+      const destination = returnFromPlans;
+      returnFromPlans = undefined;
+      tell(`فتحنا لك عرض الخطة ${plan.id === 'annual' ? 'السنوية' : 'الشهرية'} للتجربة.`);
+      if (destination) location.hash = destination;
+      else render({ focus: true, scroll: true });
+      break;
+    }
+    case 'preview-free':
+      previewPlan = undefined;
+      returnFromPlans = undefined;
+      render({ focus: true, scroll: true });
+      tell('رجعت للوصول المجاني. جملك وتقدّمك محفوظان.');
+      break;
+    case 'listen': listen(id, control); break;
+    case 'copy-phrase': if (phrase) copy(phrase.en, 'نُسخت الجملة.'); break;
+    case 'filter':
+      filter.category = id;
+      app.querySelectorAll('[data-action="filter"]').forEach(chip => chip.setAttribute('aria-pressed', String(chip.dataset.id === id)));
+      renderPhraseResults();
+      break;
+    case 'save':
+      if (!phrase) return;
+      if (progress.cards[id]) delete progress.cards[id];
+      else progress.cards[id] = { due: Date.now(), level: 0 };
+      if (saveProgress()) tell(progress.cards[id] ? 'حُفظت الجملة في مراجعتي.' : 'أُزيلت الجملة من مراجعتي.');
+      control.setAttribute('aria-pressed', String(Boolean(progress.cards[id])));
+      control.textContent = progress.cards[id] ? '★ محفوظة' : '☆ احفظ للمراجعة';
+      break;
+    case 'remove': delete progress.cards[id]; saveProgress(); render({ focus: true }); break;
+    case 'reveal':
+      document.querySelector('#review-answer').hidden = false;
+      control.hidden = true;
+      document.querySelector('#review-answer button').focus();
+      break;
+    case 'remember':
+    case 'again': {
+      const card = progress.cards[id];
+      if (!card) return;
+      const remember = action === 'remember';
+      const level = remember ? Math.min(card.level + 1, daysBetweenReviews.length) : 0;
+      progress.cards[id] = { level, due: Date.now() + (daysBetweenReviews[level - 1] || 1) * day };
+      saveProgress();
+      render({ focus: true });
+      break;
+    }
+    case 'answer': answer(id, Number(choice)); break;
+    case 'retry': render({ focus: true, scroll: true }); break;
+    case 'reset-mail':
+      if (template) template.fields.forEach(field => { document.getElementById(`mail-${field.key}`).value = field.example; });
+      refreshDraft(id);
+      break;
+    case 'copy-mail':
+      if (template) {
+        const output = draft(template);
+        copy(`Subject: ${output.subject}\n\n${output.body}`, 'نُسخ الإيميل.');
+      }
+      break;
+  }
+});
+
+app.addEventListener('input', event => {
+  if (event.target.id === 'phrase-search') {
+    filter.search = event.target.value;
+    renderPhraseResults();
+  }
+  if (event.target.dataset.field) refreshDraft(route().id);
+});
+document.querySelector('.skip').addEventListener('click', event => {
+  event.preventDefault();
+  document.querySelector('#content').focus();
+});
+window.addEventListener('hashchange', () => render({ focus: true, scroll: true }));
+window.addEventListener('pagehide', stopAudio);
+render();
+
+})();
+</script>
+</body>
+</html>

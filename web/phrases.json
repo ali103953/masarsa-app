@@ -1,0 +1,386 @@
+{
+  "schemaVersion": 1,
+  "titleAr": "جمل الاجتماعات",
+  "titleEn": "Meeting Phrases",
+  "descriptionAr": "جمل عملية للاستعداد للاجتماعات والمشاركة فيها بثقة، مع ترجمة عربية وموقف مناسب لكل جملة.",
+  "categories": [
+    {
+      "id": "opening",
+      "nameAr": "افتتاح الاجتماع وجدول الأعمال",
+      "nameEn": "Opening and agenda"
+    },
+    {
+      "id": "progress",
+      "nameAr": "عرض التقدم والمستجدات",
+      "nameEn": "Progress updates"
+    },
+    {
+      "id": "schedule",
+      "nameAr": "الجداول الزمنية والتأخير",
+      "nameEn": "Schedules and delays"
+    },
+    {
+      "id": "risks",
+      "nameAr": "المخاطر والمشكلات",
+      "nameEn": "Risks and issues"
+    },
+    {
+      "id": "clarification",
+      "nameAr": "الاستيضاح والمقاطعة اللبقة",
+      "nameEn": "Clarification and polite interruptions"
+    },
+    {
+      "id": "alternatives",
+      "nameAr": "الاختلاف المهني والبدائل",
+      "nameEn": "Professional disagreement and alternatives"
+    },
+    {
+      "id": "actions",
+      "nameAr": "القرارات ومسؤوليات التنفيذ",
+      "nameEn": "Decisions and action owners"
+    },
+    {
+      "id": "closing",
+      "nameAr": "ختام الاجتماع والمتابعة",
+      "nameEn": "Closing and follow-up"
+    }
+  ],
+  "phrases": [
+    {
+      "id": "opening-01",
+      "categoryId": "opening",
+      "en": "Let's begin by confirming today's priorities.",
+      "ar": "لنبدأ بتأكيد أولويات اليوم.",
+      "hintAr": "لافتتاح الاجتماع وتحديد ما يستحق التركيز."
+    },
+    {
+      "id": "opening-02",
+      "categoryId": "opening",
+      "en": "The purpose of this meeting is to agree on the next steps.",
+      "ar": "الهدف من هذا الاجتماع هو الاتفاق على الخطوات المقبلة.",
+      "hintAr": "لتوضيح الهدف قبل الدخول في التفاصيل."
+    },
+    {
+      "id": "opening-03",
+      "categoryId": "opening",
+      "en": "We have thirty minutes, so let's focus on the key decisions.",
+      "ar": "لدينا ثلاثون دقيقة، لذا لنركز على القرارات الأساسية.",
+      "hintAr": "لإدارة وقت الاجتماع بوضوح."
+    },
+    {
+      "id": "opening-04",
+      "categoryId": "opening",
+      "en": "Before we start, does anyone have an item to add?",
+      "ar": "قبل أن نبدأ، هل لدى أحد بند يود إضافته؟",
+      "hintAr": "لإتاحة إضافة بند إلى جدول الأعمال."
+    },
+    {
+      "id": "opening-05",
+      "categoryId": "opening",
+      "en": "Let's review the agenda and agree on the order of discussion.",
+      "ar": "لنراجع جدول الأعمال ونتفق على ترتيب النقاش.",
+      "hintAr": "لتنظيم الموضوعات قبل بدء المناقشة."
+    },
+    {
+      "id": "opening-06",
+      "categoryId": "opening",
+      "en": "By the end of this meeting, we need a clear action plan.",
+      "ar": "نحتاج إلى خطة عمل واضحة بحلول نهاية هذا الاجتماع.",
+      "hintAr": "لتحديد النتيجة المطلوبة من الاجتماع."
+    },
+    {
+      "id": "progress-01",
+      "categoryId": "progress",
+      "en": "We have completed the planned activities for this week.",
+      "ar": "أنجزنا الأنشطة المخطط لها لهذا الأسبوع.",
+      "hintAr": "لعرض ما أُنجز في التحديث الأسبوعي."
+    },
+    {
+      "id": "progress-02",
+      "categoryId": "progress",
+      "en": "The project is progressing as planned, with one issue to resolve.",
+      "ar": "يتقدم المشروع وفق الخطة، مع وجود مشكلة واحدة تحتاج إلى حل.",
+      "hintAr": "لعرض حالة المشروع مع توضيح الاستثناء."
+    },
+    {
+      "id": "progress-03",
+      "categoryId": "progress",
+      "en": "The design review is complete, and we are ready for the next stage.",
+      "ar": "اكتملت مراجعة التصميم، ونحن جاهزون للمرحلة التالية.",
+      "hintAr": "للإعلان عن اكتمال مرحلة فنية."
+    },
+    {
+      "id": "progress-04",
+      "categoryId": "progress",
+      "en": "We are waiting for approval before starting the site activities.",
+      "ar": "ننتظر الاعتماد قبل بدء أعمال الموقع.",
+      "hintAr": "لتوضيح سبب انتظار بدء العمل."
+    },
+    {
+      "id": "progress-05",
+      "categoryId": "progress",
+      "en": "The team has made good progress since our last meeting.",
+      "ar": "حقق الفريق تقدمًا جيدًا منذ اجتماعنا السابق.",
+      "hintAr": "لإبراز تقدم الفريق بين الاجتماعات."
+    },
+    {
+      "id": "progress-06",
+      "categoryId": "progress",
+      "en": "Here is a brief update on the work completed and the remaining tasks.",
+      "ar": "إليكم تحديثًا موجزًا عن الأعمال المنجزة والمهام المتبقية.",
+      "hintAr": "للانتقال إلى عرض موجز لحالة الأعمال."
+    },
+    {
+      "id": "schedule-01",
+      "categoryId": "schedule",
+      "en": "The current delay is affecting the next project milestone.",
+      "ar": "يؤثر التأخير الحالي في الموعد الرئيسي التالي للمشروع.",
+      "hintAr": "لتوضيح أثر التأخير على الجدول."
+    },
+    {
+      "id": "schedule-02",
+      "categoryId": "schedule",
+      "en": "We need an updated schedule with realistic completion dates.",
+      "ar": "نحتاج إلى جدول زمني محدّث بمواعيد إنجاز واقعية.",
+      "hintAr": "لطلب تحديث قابل للتنفيذ للجدول الزمني."
+    },
+    {
+      "id": "schedule-03",
+      "categoryId": "schedule",
+      "en": "What is the impact of this change on the completion date?",
+      "ar": "ما أثر هذا التغيير على موعد الإنجاز؟",
+      "hintAr": "للاستفسار عن أثر تغيير مقترح."
+    },
+    {
+      "id": "schedule-04",
+      "categoryId": "schedule",
+      "en": "Please confirm when the revised drawings will be available.",
+      "ar": "يرجى تأكيد موعد توفر المخططات المعدّلة.",
+      "hintAr": "لتثبيت موعد تسليم مدخلات يحتاجها الفريق."
+    },
+    {
+      "id": "schedule-05",
+      "categoryId": "schedule",
+      "en": "We should agree on a recovery plan before the next meeting.",
+      "ar": "ينبغي أن نتفق على خطة لتعويض التأخير قبل الاجتماع المقبل.",
+      "hintAr": "لتحويل مناقشة التأخير إلى خطة واضحة."
+    },
+    {
+      "id": "schedule-06",
+      "categoryId": "schedule",
+      "en": "Can we complete this activity without delaying the following work?",
+      "ar": "هل يمكننا إنجاز هذا النشاط دون تأخير الأعمال اللاحقة؟",
+      "hintAr": "لفحص ارتباط نشاط بالأنشطة التي تليه."
+    },
+    {
+      "id": "risks-01",
+      "categoryId": "risks",
+      "en": "The main risk is the late delivery of critical materials.",
+      "ar": "الخطر الرئيسي هو تأخر توريد المواد الضرورية.",
+      "hintAr": "لتحديد أهم خطر يواجه تنفيذ الأعمال."
+    },
+    {
+      "id": "risks-02",
+      "categoryId": "risks",
+      "en": "We need to assess the impact before making a decision.",
+      "ar": "نحتاج إلى تقييم الأثر قبل اتخاذ قرار.",
+      "hintAr": "لطلب تقييم واضح قبل الالتزام بحل."
+    },
+    {
+      "id": "risks-03",
+      "categoryId": "risks",
+      "en": "Who can help us resolve this issue?",
+      "ar": "من يستطيع مساعدتنا في حل هذه المشكلة؟",
+      "hintAr": "لتحديد الجهة القادرة على دعم الحل."
+    },
+    {
+      "id": "risks-04",
+      "categoryId": "risks",
+      "en": "Let's agree on a practical way to reduce this risk.",
+      "ar": "لنتفق على وسيلة عملية للحد من هذا الخطر.",
+      "hintAr": "لتوجيه النقاش نحو إجراء لتقليل المخاطر."
+    },
+    {
+      "id": "risks-05",
+      "categoryId": "risks",
+      "en": "This issue needs management attention because it affects several teams.",
+      "ar": "تحتاج هذه المشكلة إلى اهتمام الإدارة لأنها تؤثر في عدة فرق.",
+      "hintAr": "لتوضيح سبب الحاجة إلى دعم الإدارة."
+    },
+    {
+      "id": "risks-06",
+      "categoryId": "risks",
+      "en": "We should raise this concern early to avoid further disruption.",
+      "ar": "ينبغي أن نطرح هذا التخوف مبكرًا لتجنب مزيد من التعطيل.",
+      "hintAr": "لتشجيع التنبيه المبكر إلى مشكلة محتملة."
+    },
+    {
+      "id": "clarification-01",
+      "categoryId": "clarification",
+      "en": "Could you clarify what you mean by that?",
+      "ar": "هل يمكنك توضيح ما تقصده بذلك؟",
+      "hintAr": "لطلب التوضيح عندما تكون الفكرة غير واضحة."
+    },
+    {
+      "id": "clarification-02",
+      "categoryId": "clarification",
+      "en": "Could you give us a specific example?",
+      "ar": "هل يمكنك إعطاؤنا مثالًا محددًا؟",
+      "hintAr": "لتحويل شرح عام إلى مثال ملموس."
+    },
+    {
+      "id": "clarification-03",
+      "categoryId": "clarification",
+      "en": "Let me confirm that I have understood correctly.",
+      "ar": "دعني أتأكد من أنني فهمت بشكل صحيح.",
+      "hintAr": "للتمهيد لتلخيص ما فهمته من المتحدث."
+    },
+    {
+      "id": "clarification-04",
+      "categoryId": "clarification",
+      "en": "May I add one point before we move on?",
+      "ar": "هل يمكنني إضافة نقطة واحدة قبل أن ننتقل إلى الموضوع التالي؟",
+      "hintAr": "للمداخلة بأدب قبل انتهاء الموضوع."
+    },
+    {
+      "id": "clarification-05",
+      "categoryId": "clarification",
+      "en": "Sorry to interrupt, but could we clarify the deadline?",
+      "ar": "أعتذر عن المقاطعة، لكن هل يمكننا توضيح الموعد النهائي؟",
+      "hintAr": "لمقاطعة قصيرة تهدف إلى تثبيت الموعد."
+    },
+    {
+      "id": "clarification-06",
+      "categoryId": "clarification",
+      "en": "Could you please repeat the last point more slowly?",
+      "ar": "هل يمكنك تكرار النقطة الأخيرة ببطء أكثر، من فضلك؟",
+      "hintAr": "لطلب إعادة الشرح عندما يصعب متابعة الكلام."
+    },
+    {
+      "id": "alternatives-01",
+      "categoryId": "alternatives",
+      "en": "I see your point, but I have a different concern.",
+      "ar": "أتفهم وجهة نظرك، لكن لديّ تخوف آخر.",
+      "hintAr": "لطرح تحفظك مع إظهار فهم وجهة النظر الأخرى."
+    },
+    {
+      "id": "alternatives-02",
+      "categoryId": "alternatives",
+      "en": "Could we consider another option before making a decision?",
+      "ar": "هل يمكننا النظر في خيار آخر قبل اتخاذ القرار؟",
+      "hintAr": "لفتح المجال أمام بديل دون رفض مباشر."
+    },
+    {
+      "id": "alternatives-03",
+      "categoryId": "alternatives",
+      "en": "I suggest we compare the two options using the same criteria.",
+      "ar": "أقترح أن نقارن الخيارين باستخدام المعايير نفسها.",
+      "hintAr": "لإجراء مقارنة عادلة بين البدائل."
+    },
+    {
+      "id": "alternatives-04",
+      "categoryId": "alternatives",
+      "en": "That approach may work, provided we address the resource gap.",
+      "ar": "قد ينجح هذا الأسلوب، بشرط أن نعالج النقص في الموارد.",
+      "hintAr": "لإبداء قبول مشروط بمعالجة عائق عملي."
+    },
+    {
+      "id": "alternatives-05",
+      "categoryId": "alternatives",
+      "en": "Would it be more practical to complete the work in phases?",
+      "ar": "هل سيكون تنفيذ العمل على مراحل أكثر عملية؟",
+      "hintAr": "لاقتراح تقسيم العمل إلى مراحل قابلة للتنفيذ."
+    },
+    {
+      "id": "alternatives-06",
+      "categoryId": "alternatives",
+      "en": "Let's focus on a solution that works for all the teams involved.",
+      "ar": "لنركز على حل يناسب جميع الفرق المعنية.",
+      "hintAr": "لإعادة النقاش إلى حل مشترك بين الفرق."
+    },
+    {
+      "id": "actions-01",
+      "categoryId": "actions",
+      "en": "Who will be responsible for this action?",
+      "ar": "من سيكون مسؤولًا عن تنفيذ هذا الإجراء؟",
+      "hintAr": "لتحديد مسؤول واضح عن الإجراء المتفق عليه."
+    },
+    {
+      "id": "actions-02",
+      "categoryId": "actions",
+      "en": "Let's assign an owner and a due date to each action.",
+      "ar": "لنحدد مسؤولًا وموعد إنجاز لكل إجراء.",
+      "hintAr": "لتحويل النقاش إلى إجراءات قابلة للمتابعة."
+    },
+    {
+      "id": "actions-03",
+      "categoryId": "actions",
+      "en": "Please send the updated plan by the end of the day.",
+      "ar": "يرجى إرسال الخطة المحدّثة قبل نهاية اليوم.",
+      "hintAr": "لطلب مخرج محدد ضمن موعد واضح."
+    },
+    {
+      "id": "actions-04",
+      "categoryId": "actions",
+      "en": "We have agreed to proceed with the revised approach.",
+      "ar": "اتفقنا على المضي بالأسلوب المعدّل.",
+      "hintAr": "لتأكيد القرار الذي توصل إليه المشاركون."
+    },
+    {
+      "id": "actions-05",
+      "categoryId": "actions",
+      "en": "Could you confirm the decision and the reason behind it?",
+      "ar": "هل يمكنك تأكيد القرار وسببه؟",
+      "hintAr": "لتوضيح ما تقرر والأساس الذي بُني عليه."
+    },
+    {
+      "id": "actions-06",
+      "categoryId": "actions",
+      "en": "Let's record this decision and share it with the relevant teams.",
+      "ar": "لنوثّق هذا القرار ونشاركه مع الفرق المعنية.",
+      "hintAr": "لضمان توثيق القرار ووصوله إلى من يحتاجه."
+    },
+    {
+      "id": "closing-01",
+      "categoryId": "closing",
+      "en": "Let me summarize the key decisions before we close.",
+      "ar": "دعوني ألخّص القرارات الأساسية قبل أن نختتم.",
+      "hintAr": "للانتقال إلى خلاصة الاجتماع."
+    },
+    {
+      "id": "closing-02",
+      "categoryId": "closing",
+      "en": "Does everyone agree on the actions and deadlines?",
+      "ar": "هل يتفق الجميع على الإجراءات والمواعيد النهائية؟",
+      "hintAr": "للتأكد من وضوح الالتزامات قبل الختام."
+    },
+    {
+      "id": "closing-03",
+      "categoryId": "closing",
+      "en": "Please let us know promptly if you expect any difficulties.",
+      "ar": "يرجى إبلاغنا فورًا إذا توقعتم أي صعوبات.",
+      "hintAr": "لتشجيع المتابعة المبكرة قبل تعثر التنفيذ."
+    },
+    {
+      "id": "closing-04",
+      "categoryId": "closing",
+      "en": "We will review progress at the next meeting.",
+      "ar": "سنراجع التقدم في الاجتماع المقبل.",
+      "hintAr": "لتحديد نقطة المتابعة التالية."
+    },
+    {
+      "id": "closing-05",
+      "categoryId": "closing",
+      "en": "Thank you for your input and support.",
+      "ar": "شكرًا لمساهماتكم ودعمكم.",
+      "hintAr": "لختام الاجتماع بتقدير مهني للمشاركين."
+    },
+    {
+      "id": "closing-06",
+      "categoryId": "closing",
+      "en": "I will circulate the meeting minutes and action list after this meeting.",
+      "ar": "سأرسل محضر الاجتماع وقائمة الإجراءات بعد هذا الاجتماع.",
+      "hintAr": "لتوضيح ما سترسله للمتابعة بعد الاجتماع."
+    }
+  ]
+}

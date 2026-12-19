@@ -1,0 +1,26 @@
+name: masarsa_app
+description: MASARSA workplace English practice in Arabic and English.
+publish_to: 'none'
+version: 1.0.5+47
+
+environment:
+  sdk: ">=3.13.0 <4.0.0"
+  flutter: ">=3.47.0"
+
+dependencies:
+  flutter:
+    sdk: flutter
+  material_ui: 1.14.0
+  webview_flutter: ^4.8.0
+  webview_flutter_wkwebview: ^3.14.0
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^4.0.0
+
+flutter:
+  uses-material-design: true
+  assets:
+    - assets/release-web/index.html
+    - assets/release-web/meeting-phrases-audio-v2/
