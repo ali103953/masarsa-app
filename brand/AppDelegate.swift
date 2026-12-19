@@ -60,7 +60,9 @@ import UIKit
       .filter { $0.activationState == .foregroundActive }
       .compactMap { $0.windows.first(where: \.isKeyWindow)?.rootViewController }
       .first
-    guard meetingTranslation == nil, let root, root.presentedViewController == nil else {
+    guard meetingTranslation == nil, let root, root.viewIfLoaded?.window != nil,
+      root.presentedViewController == nil
+    else {
       result(meetingError("busy"))
       return
     }
@@ -132,7 +134,10 @@ private struct MeetingTranslationSheet: View {
   @MainActor
   private func translate(using session: TranslationSession) async {
     let availability = await LanguageAvailability().status(from: arabic, to: english)
-    guard !Task.isCancelled else { return }
+    guard !Task.isCancelled else {
+      complete(meetingError("cancelled"))
+      return
+    }
     guard availability != .unsupported else {
       complete(meetingError("unsupported"))
       return
@@ -141,7 +146,7 @@ private struct MeetingTranslationSheet: View {
     let requests = arabicIndices.map { TranslationSession.Request(sourceText: notes[$0]) }
     do {
       let responses = try await session.translations(from: requests)
-      guard !Task.isCancelled else { return }
+      try Task.checkCancellation()
       let translated = responses.map { $0.targetText.trimmingCharacters(in: .whitespacesAndNewlines) }
       guard translated.count == arabicIndices.count, translated.allSatisfy({ !$0.isEmpty }) else {
         complete(meetingError("translation_failed"))

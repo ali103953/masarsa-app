@@ -49,6 +49,9 @@ workflows:
           /usr/libexec/PlistBuddy -c "Set :CFBundleName EnglishWorkSA" ios/Runner/Info.plist
           cp -R brand/AppIcon.appiconset/. ios/Runner/Assets.xcassets/AppIcon.appiconset/
           cp brand/AppDelegate.swift ios/Runner/AppDelegate.swift
+          for settings in ios/Flutter/Debug.xcconfig ios/Flutter/Release.xcconfig; do
+            printf '\nOTHER_LDFLAGS = $(inherited) -weak_framework Translation\n' >> "$settings"
+          done
           if ! /usr/libexec/PlistBuddy -c "Add :ITSAppUsesNonExemptEncryption bool false" ios/Runner/Info.plist 2>/dev/null; then
             /usr/libexec/PlistBuddy -c "Set :ITSAppUsesNonExemptEncryption false" ios/Runner/Info.plist || exit 1
           fi
