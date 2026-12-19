@@ -1,4 +1,5 @@
 import { scenarios, emailTemplates } from './content.js';
+import { meetingTypes, meetingExample, formatMeetingDraft } from './meeting-prep-text.js';
 
 const dataResponse = await fetch('./phrases.json');
 if (!dataResponse.ok) throw new Error('Meeting phrases could not load');
@@ -7,7 +8,7 @@ const phraseById = new Map(phrases.map(phrase => [phrase.id, phrase]));
 const app = document.querySelector('#app');
 const notice = document.querySelector('#notice');
 const storageKey = 'masarsa_public_preview_v1';
-const routes = ['home', 'phrases', 'practice', 'emails', 'review', 'plans'];
+const routes = ['home', 'meeting-prep', 'phrases', 'practice', 'emails', 'review', 'plans'];
 const featured = scenarios.find(scenario => scenario.phraseId === 'schedule-01') || scenarios[0];
 const sample = phraseById.get(featured.phraseId);
 const format = new Intl.NumberFormat('ar-SA');
@@ -114,10 +115,10 @@ function plans() {
   return view('الخطط', 'الأسعار مقترحة للتجربة. تقدر تفتح محتوى Plus هنا بدون دفع أو بيانات بطاقة.', `
     <div class="access-comparison">
       <article class="card"><h2>الوصول المجاني <bdi class="tag free-tag" lang="en">Free</bdi></h2>
-      <p>${arabic(freePhraseIds.size)} جمل مسموعة، ومحاكاة تأخر المشروع كاملة، وقالب المتابعة ومراجعة الجمل المحفوظة.</p>
+      <p>${arabic(freePhraseIds.size)} جمل مسموعة، ومحاكاة تأخر المشروع، ومثال «جهّز اجتماعي»، وقالب المتابعة ومراجعة الجمل المحفوظة.</p>
       <a class="button outline" href="#practice/${esc(featured.id)}">ابدأ مجانًا</a></article>
       <article class="card access-card"><h2>المحتوى الكامل <bdi class="tag" lang="en">Plus</bdi></h2>
-      <p>${arabic(phrases.length)} جملة، و${arabic(scenarios.length)} محاكاة، و${arabic(emailTemplates.length)} قوالب. الشهري والسنوي يفتحان نفس المحتوى.</p>
+      <p>حضّر اجتماعاتك من نقاطك بالعربي، وافتح كل الجمل والمحاكاة والقوالب. الشهري والسنوي يفتحان نفس المحتوى.</p>
       ${previewPlan ? `<p class="plan-saving">عرض ${esc(proposedPlans.find(plan => plan.id === previewPlan).title)} مفعّل على هذه المعاينة.</p>${button('ارجع للوصول المجاني', 'preview-free', '', 'outline')}` : ''}</article>
     </div>
     <div class="plan-grid">${planCards.join('')}</div>`, { href: '#home', label: 'الرئيسية' }, 'Free & Plus');
@@ -134,7 +135,8 @@ function home() {
     <div><p class="eyebrow"><bdi lang="en">Workplace English</bdi> · للاجتماعات ولغة المشاريع</p>
     <h1>جهّز كلامك لاجتماعك القادم بالإنجليزي</h1>
     <p class="lead">اسمع جملة تناسب الموقف، تدرّب على ردك، ثم اكتب متابعة واضحة.</p>
-    <a class="button primary" href="#practice/${esc(featured.id)}">جرّب موقف تأخر المشروع مجانًا ←</a></div>
+    <div class="actions"><a class="button primary" href="#meeting-prep">جهّز اجتماعي ←</a>
+    <a class="hero-secondary" href="#practice/${esc(featured.id)}">جرّب محاكاة مجانية</a></div></div>
     <aside class="hero-example" aria-label="جملة للتجربة">
       <span class="quote-icon" aria-hidden="true">“</span>
       <p class="english" lang="en">${esc(sample.en)}</p>
@@ -304,6 +306,143 @@ function reviewCard(phrase) {
     <div class="actions">${button('▶ استمع', 'listen', phrase.id)}${button('تذكّرتها', 'remember', phrase.id, 'primary')}${button('أراجعها بكرة', 'again', phrase.id, 'outline')}</div></div>`;
 }
 
+const noteFields = [
+  { key: 'situation', ar: 'وش صار؟', en: 'Situation' },
+  { key: 'impact', ar: 'وش تأثيره أو وش يقدر الفريق يكمل؟', en: 'Impact or progress' },
+  { key: 'nextStep', ar: 'وش الخطوة الجاية؟', en: 'Next step' },
+];
+
+function meetingDraftMarkup(draft, editable) {
+  const title = (id, ar, en) => editable
+    ? `<label class="prep-title" for="prep-${id}">${ar} <bdi class="tile-en" lang="en">${en}</bdi></label>`
+    : `<h2 class="prep-title">${ar} <bdi class="tile-en" lang="en">${en}</bdi></h2>`;
+  const reply = editable
+    ? `<textarea id="prep-reply" lang="en" dir="ltr" rows="4">${esc(draft.reply)}</textarea>`
+    : `<p id="prep-reply" class="english prep-copy" lang="en">${esc(draft.reply)}</p>`;
+  const email = editable
+    ? `<input id="prep-subject" type="text" lang="en" dir="ltr" value="${esc(draft.subject)}">
+       <label for="prep-email">نص الإيميل <bdi class="tile-en" lang="en">Message</bdi></label>
+       <textarea id="prep-email" lang="en" dir="ltr" rows="8">${esc(draft.email)}</textarea>`
+    : `<p id="prep-subject" class="english" lang="en">${esc(draft.subject)}</p>
+       <p id="prep-email" class="english prep-copy" lang="en">${esc(draft.email)}</p>`;
+  return `<div class="prep-results">
+    <article class="card">${title('reply', 'الرد في الاجتماع', 'What to say')}
+      ${reply}<div class="actions">${button('نسخ الرد', 'copy-prep', 'reply', 'outline')}</div></article>
+    <article class="card">${title('subject', 'عنوان إيميل المتابعة', 'Subject')}
+      ${email}<div class="actions">${button('نسخ الإيميل', 'copy-prep', 'email', 'outline')}</div></article>
+    </div>`;
+}
+
+function meetingPrep(id) {
+  const description = 'اكتب نقاط اجتماعك بالعربي وخذ مسودة رد وإيميل متابعة بالإنجليزي.';
+  if (id === 'mine' && previewPlan) {
+    const type = meetingTypes[0];
+    return view('حضّر اجتماعك', description, `<form id="meeting-prep-form" class="card" method="post">
+      <label for="meeting-type">نوع الموقف <bdi class="tile-en" lang="en">Meeting type</bdi></label>
+      <select id="meeting-type" name="type">${meetingTypes.map(item =>
+        `<option value="${esc(item.id)}">${esc(item.titleAr)} · ${esc(item.titleEn)}</option>`).join('')}</select>
+      ${noteFields.map(({ key, ar, en }) => `<div class="prep-field">
+        <label for="prep-${key}">${ar} <bdi class="tile-en" lang="en">${en}</bdi></label>
+        <textarea id="prep-${key}" name="${key}" rows="2" maxlength="240" required placeholder="${esc(type.hints[key])}"></textarea>
+      </div>`).join('')}
+      <p class="hint">تُترجم النقاط على الآيفون. أول استخدام قد يطلب تنزيل اللغتين من Apple. راجع الأسماء والأرقام والمواعيد قبل استخدام المسودة.</p>
+      <div class="actions"><button class="button primary" type="submit">جهّز الرد والإيميل</button>${button('املأ بالمثال', 'fill-prep', '', 'outline')}</div>
+      <p id="prep-status" class="hint" role="status" aria-atomic="true"></p>
+      </form><div id="prep-output" tabindex="-1" role="region" aria-label="مسودة الاجتماع"></div>`, { href: '#meeting-prep', label: 'جهّز اجتماعي' }, 'Meeting Prep');
+  }
+  if (id === 'mine') {
+    returnFromPlans = location.hash;
+    return view('حضّر اجتماعك', description, `<article class="card access-card">
+      <h2>اكتب نقاط اجتماعك مع <bdi lang="en">Plus</bdi></h2>
+      <div class="actions"><a class="button primary" href="#plans">جرّب Plus</a><a class="button outline" href="#meeting-prep/example">شاهد المثال المجاني</a></div>
+      </article>`, { href: '#meeting-prep', label: 'جهّز اجتماعي' }, 'Meeting Prep');
+  }
+  if (id === 'example') {
+    return view('مثال تأخر التوريد', 'شوف كيف تتحوّل ثلاث نقاط بالعربي إلى كلام للاجتماع وإيميل متابعة.', `<article class="card">
+      <h2>النقاط بالعربي <bdi class="tile-en" lang="en">Your notes</bdi></h2>
+      <ul class="prep-notes">${noteFields.map(field => `<li>${esc(meetingExample.input[field.key])}</li>`).join('')}</ul>
+      ${button('اعرض الرد والإيميل', 'show-prep-example', '', 'primary')}
+      </article><div id="prep-output" tabindex="-1" role="region" aria-label="مسودة المثال"></div>`, { href: '#meeting-prep', label: 'جهّز اجتماعي' }, 'Free example');
+  }
+  return view('جهّز اجتماعي', description, `<div class="access-comparison prep-access">
+    <article class="card"><h2>مثال تأخر التوريد ${planTag(true)}</h2><p>تدرّب على شرح التأخير ثم انسخ إيميل المتابعة.</p>
+      <a class="button primary" href="#meeting-prep/example">جرّب المثال المجاني ←</a></article>
+    <article class="card access-card"><h2>حضّر اجتماعك ${planTag(false)}</h2><p>اكتب موقفك، تأثيره، وخطوتك الجاية. عدّل المسودة بالإنجليزي قبل نسخها.</p>
+      <a class="button outline" href="#meeting-prep/mine">حضّر اجتماعك ←</a></article></div>`,
+    { href: '#home', label: 'الرئيسية' }, 'Meeting Prep');
+}
+
+function updateMeetingHints(form) {
+  const type = meetingTypes.find(item => item.id === form.elements.namedItem('type').value);
+  if (!type) return;
+  for (const { key } of noteFields) form.elements[key].placeholder = type.hints[key];
+}
+
+const translationErrors = Object.freeze({
+  unsupported: 'تحضير اجتماعك يحتاج آيفونًا يدعم الترجمة على الجهاز بنظام iOS 18 أو أحدث. تقدر تتصفح المثال المجاني.',
+  cancelled: 'أُلغي تجهيز المسودة. تقدر تحاول مرة ثانية.',
+  busy: 'فيه طلب ترجمة جارٍ. انتظر قليلًا وحاول مرة ثانية.',
+});
+let pendingTranslation;
+let translationId = Date.now() * 100;
+window.masarsaMeetingPrepResult = ({ id, translated, error }) => {
+  if (pendingTranslation?.id !== id) return;
+  const { resolve, reject } = pendingTranslation;
+  pendingTranslation = undefined;
+  if (error) reject(new Error(error));
+  else resolve(translated);
+};
+
+function translateForMeeting(notes) {
+  return new Promise((resolve, reject) => {
+    if (!window.MasarsaMeetingPrep) return reject(new Error('unsupported'));
+    if (pendingTranslation) return reject(new Error('busy'));
+    const id = ++translationId;
+    pendingTranslation = { id, resolve, reject };
+    try {
+      window.MasarsaMeetingPrep.postMessage(JSON.stringify({ id, notes }));
+    } catch (error) {
+      pendingTranslation = undefined;
+      reject(error);
+    }
+  });
+}
+
+async function prepareMeeting(form) {
+  if (!previewPlan || form.dataset.pending) return;
+  const status = form.querySelector('#prep-status');
+  const output = document.querySelector('#prep-output');
+  const controls = form.querySelectorAll('select, textarea, button');
+  const { type, ...notes } = Object.fromEntries(new FormData(form));
+  const fields = noteFields.map(({ key }) => notes[key].trim());
+  if (fields.some(field => !field) || !fields.some(field => /\p{Script=Arabic}/u.test(field))) {
+    status.textContent = 'اكتب النقاط الثلاث. أضف بالعربي على الأقل نقطة واحدة.';
+    return;
+  }
+  form.dataset.pending = 'true';
+  controls.forEach(control => { control.disabled = true; });
+  status.textContent = 'جارٍ تجهيز مسودتك…';
+  output.replaceChildren();
+  try {
+    const translated = await translateForMeeting(fields);
+    if (!Array.isArray(translated) || translated.length !== 3 || translated.some(text => typeof text !== 'string' || !text.trim())) throw new Error('Incomplete translation');
+    if (!form.isConnected) return;
+    const facts = Object.fromEntries(noteFields.map(({ key }, index) => [key, translated[index]]));
+    output.innerHTML = meetingDraftMarkup(formatMeetingDraft({ type, ...facts }), true);
+    status.textContent = 'المسودة جاهزة للتعديل والنسخ.';
+    output.focus();
+  } catch (error) {
+    if (form.isConnected) {
+      status.textContent = Object.prototype.hasOwnProperty.call(translationErrors, error.message)
+        ? translationErrors[error.message]
+        : 'تعذّر تجهيز المسودة. نقاطك ما زالت في الحقول. تحقّق من الاتصال لتنزيل اللغتين وحاول مرة ثانية.';
+    }
+  } finally {
+    delete form.dataset.pending;
+    controls.forEach(control => { control.disabled = false; });
+  }
+}
+
 function route() {
   const [name, id] = location.hash.slice(1).split('/');
   return { name: routes.includes(name) ? name : 'home', id };
@@ -313,7 +452,7 @@ function render({ focus = false, scroll = false } = {}) {
   stopAudio();
   const { name, id } = route();
   if (name !== 'plans') returnFromPlans = undefined;
-  const screens = { home, phrases: phraseLibrary, practice, emails, review, plans };
+  const screens = { home, 'meeting-prep': meetingPrep, phrases: phraseLibrary, practice, emails, review, plans };
   app.innerHTML = screens[name](id);
   document.querySelectorAll('[data-nav]').forEach(link => {
     if (link.dataset.nav === name) link.setAttribute('aria-current', 'page');
@@ -407,6 +546,31 @@ app.addEventListener('click', event => {
       render({ focus: true, scroll: true });
       tell('رجعت للوصول المجاني. جملك وتقدّمك محفوظان.');
       break;
+    case 'show-prep-example': {
+      const output = document.querySelector('#prep-output');
+      output.innerHTML = meetingDraftMarkup(meetingExample.draft, false)
+        + '<p><a class="button outline" href="#meeting-prep/mine">حضّر اجتماعك مع Plus ←</a></p>';
+      control.remove();
+      output.focus();
+      break;
+    }
+    case 'fill-prep': {
+      const form = control.form;
+      if (form.dataset.pending) break;
+      form.elements.namedItem('type').value = meetingExample.type;
+      for (const { key } of noteFields) form.elements[key].value = meetingExample.input[key];
+      updateMeetingHints(form);
+      break;
+    }
+    case 'copy-prep': {
+      const text = name => {
+        const field = document.getElementById(`prep-${name}`);
+        return field.value ?? field.textContent;
+      };
+      if (id === 'reply') copy(text('reply'), 'نُسخ الرد.');
+      else copy(`Subject: ${text('subject')}\n\n${text('email')}`, 'نُسخ الإيميل.');
+      break;
+    }
     case 'listen': listen(id, control); break;
     case 'copy-phrase': if (phrase) copy(phrase.en, 'نُسخت الجملة.'); break;
     case 'filter':
@@ -460,6 +624,14 @@ app.addEventListener('input', event => {
     renderPhraseResults();
   }
   if (event.target.dataset.field) refreshDraft(route().id);
+});
+app.addEventListener('change', event => {
+  if (event.target.id === 'meeting-type') updateMeetingHints(event.target.form);
+});
+app.addEventListener('submit', event => {
+  if (event.target.id !== 'meeting-prep-form') return;
+  event.preventDefault();
+  prepareMeeting(event.target);
 });
 document.querySelector('.skip').addEventListener('click', event => {
   event.preventDefault();

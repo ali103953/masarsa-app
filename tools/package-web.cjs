@@ -25,11 +25,13 @@ assert(audio.every(entry => entry.isFile()));
 assert.deepEqual(audio.map(entry => entry.name).sort(), data.phrases.map(phrase => `${phrase.id}.mp3`).sort());
 
 const content = checked('content.js').replace(/^export const /gm, 'const ');
+const meetingPrep = checked('meeting-prep-text.js').replace(/^export /gm, '');
 const js = checked('app.js')
   .replace(/^import \{ scenarios, emailTemplates \} from '\.\/content\.js';\r?\n/, '')
+  .replace(/^import \{ meetingTypes, meetingExample, formatMeetingDraft \} from '\.\/meeting-prep-text\.js';\r?\n/m, '')
   .replace(/const dataResponse = await fetch\('\.\/phrases\.json'\);\r?\nif \(!dataResponse\.ok\) throw new Error\('Meeting phrases could not load'\);\r?\nconst \{ categories, phrases \} = await dataResponse\.json\(\);/, 'const { categories, phrases } = phraseCatalog;');
 assert(!/\b(?:import|export|fetch)\b/.test(js), 'No network requests or module imports in the bundled web app');
-const bundle = `(() => {\n'use strict';\nconst phraseCatalog = ${JSON.stringify(data).replaceAll('<', '\\u003c')};\n${content}\n${js}\n})();`;
+const bundle = `(() => {\n'use strict';\nconst phraseCatalog = ${JSON.stringify(data).replaceAll('<', '\\u003c')};\n${content}\n${meetingPrep}\n${js}\n})();`;
 new Script(bundle);
 assert(!/<\/script/i.test(bundle));
 const html = checked('index.html')

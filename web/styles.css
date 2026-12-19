@@ -56,6 +56,7 @@ a { color: inherit; }
 .button.primary:hover { background: var(--accent-dark); }
 .hero .primary { background: var(--amber); color: #2d2039; }
 .hero .primary:hover { background: #ffe9be; }
+.hero-secondary { color: #eee4f8; padding: 9px 5px; font-weight: 650; }
 .button.outline { background: #fff; border-color: var(--line); }
 .button.outline:hover { background: var(--lavender); }
 .button[aria-pressed="true"] { background: #e8f5ee; color: var(--green); }
@@ -128,6 +129,17 @@ input[type="search"], input[type="text"] { min-height: 44px; width: 100%; border
 .mail { direction: ltr; text-align: left; line-height: 1.7; font-size: 16px; overflow-wrap: anywhere; }
 .mail-body { white-space: pre-wrap; margin-bottom: 0; }
 .clipboard-fallback { width: 100%; min-height: 140px; direction: ltr; }
+.prep-field { margin-block: 14px; }
+.prep-notes { padding-inline-start: 21px; line-height: 1.8; }
+#meeting-prep-form select, #meeting-prep-form textarea, .prep-results textarea {
+  min-height: 44px; width: 100%; border: 1px solid #d8cce3; border-radius: 10px;
+  padding: 9px 12px; color: var(--ink); background: #fff; font: inherit; line-height: 1.55;
+}
+#meeting-prep-form textarea, .prep-results textarea { display: block; resize: vertical; }
+.prep-results .prep-title { font-size: 17px; font-weight: 660; margin-bottom: 8px; }
+.prep-results .prep-copy { white-space: pre-wrap; }
+.prep-results label[for="prep-email"], .prep-results .actions { margin-top: 12px; }
+#prep-status:empty { display: none; }
 .mobile-nav { display: none; }
 .toast:empty { display: none; }
 .toast { margin: 0; position: fixed; inset-inline: 20px; bottom: 22px; z-index: 10; background: var(--night); color: white; border-radius: 12px; padding: 12px 20px; max-width: 420px; margin-inline: auto; text-align: center; box-shadow: 0 3px 18px #15102344; }
@@ -143,6 +155,7 @@ input[type="search"], input[type="text"] { min-height: 44px; width: 100%; border
   .hero-example .english { margin-top: 0; }
   .hero-example .button { width: auto; }
   .tiles { grid-template-columns: repeat(2,minmax(0,1fr)); gap: 9px; }
+  .prep-access { grid-template-columns: 1fr; }
   .tile { min-height: 143px; padding: 13px; }
   .section-head { margin-top: 20px; }
   .mobile-nav { position: fixed; inset-inline: 0; bottom: 0; z-index: 8; display: grid; grid-template-columns: repeat(5,minmax(0,1fr)); background: #fff; border-top: 1px solid var(--line); padding: 5px 4px calc(5px + env(safe-area-inset-bottom)); }

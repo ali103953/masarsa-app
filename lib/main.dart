@@ -1,3 +1,5 @@
+import 'dart:convert';
+
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter/services.dart';
 import 'package:webview_flutter/webview_flutter.dart';
@@ -45,6 +47,7 @@ class EnglishWorkWebView extends StatefulWidget {
 
 class _EnglishWorkWebViewState extends State<EnglishWorkWebView> {
   static const _entryAsset = 'assets/release-web/index.html';
+  static const _meetingPrep = MethodChannel('online.masarsa.app/meeting-prep');
 
   late final WebViewController _controller;
   var _isLoading = true;
@@ -69,6 +72,10 @@ class _EnglishWorkWebViewState extends State<EnglishWorkWebView> {
       ..setJavaScriptMode(JavaScriptMode.unrestricted)
       ..setBackgroundColor(const Color(0xFFFAF8F1))
       ..enableZoom(false)
+      ..addJavaScriptChannel(
+        'MasarsaMeetingPrep',
+        onMessageReceived: _translateMeeting,
+      )
       ..addJavaScriptChannel(
         'MasarsaClipboard',
         onMessageReceived: (message) async {
@@ -124,6 +131,55 @@ class _EnglishWorkWebViewState extends State<EnglishWorkWebView> {
         ),
       );
     _loadTraining();
+  }
+
+  Future<void> _translateMeeting(JavaScriptMessage message) async {
+    if (message.message.length > 4096) return;
+    final Object? payload;
+    try {
+      payload = jsonDecode(message.message);
+    } on FormatException {
+      return;
+    }
+    if (payload is! Map<String, dynamic>) return;
+    final id = payload['id'];
+    final notes = payload['notes'];
+    if (id is! int || id < 1) return;
+
+    final response = <String, Object>{'id': id};
+    if (notes is! List ||
+        notes.length != 3 ||
+        notes.any(
+          (note) => note is! String || note.trim().isEmpty || note.length > 240,
+        )) {
+      response['error'] = 'translation_failed';
+    } else {
+      try {
+        final translated = await _meetingPrep.invokeListMethod<String>(
+          'translateNotes',
+          notes.cast<String>(),
+        );
+        if (translated == null || translated.length != notes.length) {
+          response['error'] = 'translation_failed';
+        } else {
+          response['translated'] = translated;
+        }
+      } on PlatformException catch (error) {
+        response['error'] = error.code;
+      } on MissingPluginException {
+        response['error'] = 'unsupported';
+      } catch (_) {
+        response['error'] = 'translation_failed';
+      }
+    }
+    if (!mounted) return;
+    try {
+      await _controller.runJavaScript(
+        'window.masarsaMeetingPrepResult?.(${jsonEncode(response)})',
+      );
+    } catch (_) {
+      // The training page may have reloaded while translation was in progress.
+    }
   }
 
   Future<void> _loadTraining() async {
