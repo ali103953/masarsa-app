@@ -118,7 +118,10 @@ a { color: inherit; }
 .plan-card .button { width: 100%; }
 .plan-price { font-size: clamp(23px,4vw,32px); font-weight: 730; margin: 12px 0; }
 .plan-price small { font-size: 14px; color: var(--muted); font-weight: 650; white-space: nowrap; }
-.plan-saving { color: var(--green); font-weight: 670; }
+.plan-membership { color: var(--green); font-weight: 670; }
+.plan-price-unavailable { font-size: 16px; color: var(--muted); }
+.sandbox-note { color: var(--accent-dark); background: var(--lavender); }
+#plus-status { min-height: 1.5em; }
 .more-content { text-align: center; }
 .secondary-link { color: var(--accent-dark); font-weight: 650; }
 .split-heading { display: flex; align-items: baseline; gap: 10px; justify-content: space-between; }
@@ -653,12 +656,10 @@ const featured = scenarios.find(scenario => scenario.phraseId === 'schedule-01')
 const sample = phraseById.get(featured.phraseId);
 const format = new Intl.NumberFormat('ar-SA');
 const arabic = number => format.format(number);
-const proposedPlans = [
-  { id: 'monthly', title: 'شهري', titleEn: 'Monthly', price: 19.99, period: 'شهريًا' },
-  { id: 'annual', title: 'سنوي', titleEn: 'Annual', price: 119.99, period: 'سنويًا' },
+const plusPlans = [
+  { id: 'online.masarsa.app.plus.monthly', title: 'شهري', titleEn: 'Monthly', period: 'شهريًا' },
+  { id: 'online.masarsa.app.plus.annual', title: 'سنوي', titleEn: 'Annual', period: 'سنويًا' },
 ];
-const money = new Intl.NumberFormat('ar-SA', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
-const annualSaving = Math.round((1 - proposedPlans[1].price / (12 * proposedPlans[0].price)) * 100);
 const freePhraseIds = new Set(categories.map(category =>
   category.id === sample.categoryId ? sample.id : phrases.find(phrase => phrase.categoryId === category.id).id));
 const daysBetweenReviews = [1, 3, 7, 14];
@@ -667,7 +668,14 @@ const progress = loadProgress();
 let currentTrack;
 let announcementTimer;
 let filter = { category: 'all', search: '' };
-let previewPlan;
+let plusActive = false;
+let plusChecked = false;
+let plusSandbox = false;
+let plusProducts = new Map();
+let plusMessage = '';
+let pendingPlus;
+let plusId = Date.now() * 100;
+let entitlementRevision = 0;
 let returnFromPlans;
 
 function loadProgress() {
@@ -708,8 +716,8 @@ function tell(message) {
   announcementTimer = setTimeout(() => { notice.textContent = ''; }, 4000);
 }
 
-function button(label, action, id, style = '') {
-  return `<button type="button" class="button ${style}" data-action="${action}" data-id="${esc(id)}">${esc(label)}</button>`;
+function button(label, action, id, style = '', disabled = false) {
+  return `<button type="button" class="button ${style}" data-action="${action}" data-id="${esc(id)}"${disabled ? ' disabled' : ''}>${esc(label)}</button>`;
 }
 
 function enLine(text, style = '') {
@@ -728,7 +736,7 @@ function planTag(isFree) {
 }
 
 function canOpenPhrase(id) {
-  return Boolean(previewPlan) || freePhraseIds.has(id);
+  return plusActive || freePhraseIds.has(id);
 }
 
 function accessCard() {
@@ -746,23 +754,150 @@ function lockedView(title, titleEn, intro, back) {
 }
 
 function plans() {
-  const planCards = proposedPlans.map(plan => `<article class="card plan-card">
+  const busy = Boolean(pendingPlus);
+  const hasProducts = plusProducts.size > 0;
+  const planCards = plusPlans.map(plan => {
+    const price = plusProducts.get(plan.id);
+    return `<article class="card plan-card">
     <div class="split-heading"><h2>${plan.title}</h2><span class="tag" lang="en">${plan.titleEn}</span></div>
-    <p class="plan-price">${money.format(plan.price)} ريال <small>${plan.period}</small></p>
-    ${plan.id === 'annual' ? `<p class="plan-saving">توفير نحو ${arabic(annualSaving)}٪ مقارنة بـ١٢ دفعة شهرية</p>` : '<p class="muted">دفعة واحدة كل شهر</p>'}
-    ${button(`جرّب عرض الخطة ${plan.id === 'monthly' ? 'الشهرية' : 'السنوية'}`, 'preview-plan', plan.id, plan.id === 'annual' ? 'primary' : 'outline')}
-  </article>`);
-  return view('الخطط', 'الأسعار مقترحة للتجربة. تقدر تفتح محتوى Plus هنا بدون دفع أو بيانات بطاقة.', `
+    ${price ? `<p class="plan-price"><bdi>${esc(price)}</bdi> <small>${plan.period}</small></p>`
+      : `<p class="plan-price plan-price-unavailable">${pendingPlus?.method === 'status' || !plusChecked ? 'جارٍ جلب السعر…' : 'السعر غير متاح حاليًا'}</p>`}
+    ${button(`اشترك ${plan.period}`, 'plus-purchase', plan.id, 'primary', busy || !price)}
+    </article>`;
+  });
+  return view('الخطط', 'جرّب المحتوى المجاني، واشترك للوصول إلى «جهّز اجتماعي» وكل التدريبات.', `
     <div class="access-comparison">
       <article class="card"><h2>الوصول المجاني <bdi class="tag free-tag" lang="en">Free</bdi></h2>
       <p>${arabic(freePhraseIds.size)} جمل مسموعة، ومحاكاة تأخر المشروع، ومثال «جهّز اجتماعي»، وقالب المتابعة ومراجعة الجمل المحفوظة.</p>
-      <a class="button outline" href="#practice/${esc(featured.id)}">ابدأ مجانًا</a></article>
+      <a class="button outline" href="#meeting-prep/example">شاهد المثال المجاني</a></article>
       <article class="card access-card"><h2>المحتوى الكامل <bdi class="tag" lang="en">Plus</bdi></h2>
       <p>حضّر اجتماعاتك من نقاطك بالعربي، وافتح كل الجمل والمحاكاة والقوالب. الشهري والسنوي يفتحان نفس المحتوى.</p>
-      ${previewPlan ? `<p class="plan-saving">عرض ${esc(proposedPlans.find(plan => plan.id === previewPlan).title)} مفعّل على هذه المعاينة.</p>${button('ارجع للوصول المجاني', 'preview-free', '', 'outline')}` : ''}</article>
+      ${plusActive ? '<p class="plan-membership">اشتراك Plus مفعّل.</p><a class="button primary" href="#meeting-prep/mine">حضّر اجتماعك ←</a>' : ''}</article>
     </div>
-    <div class="plan-grid">${planCards.join('')}</div>`, { href: '#home', label: 'الرئيسية' }, 'Free & Plus');
+    ${plusSandbox ? '<p class="card sandbox-note">شراء تجريبي عبر Apple. ما راح ينخصم منك أي مبلغ.</p>' : ''}
+    ${plusActive ? '' : `<div class="plan-grid">${planCards.join('')}</div>
+      <p class="hint">يتجدّد اشتراك Apple تلقائيًا ما لم تلغه. تقدر تديره من حسابك لدى Apple.</p>`}
+    <div class="actions">
+    ${button('استعادة المشتريات', 'plus-restore', '', 'outline', busy)}
+    ${button('إدارة الاشتراك', 'plus-manage', '', 'outline', busy)}
+    ${!plusActive && plusChecked && (!hasProducts || plusProducts.size < plusPlans.length)
+      ? button('حدّث الأسعار', 'plus-refresh', '', 'outline', busy) : ''}
+    </div>
+    <p id="plus-status" class="hint" role="status" aria-atomic="true">${esc(plusMessage)}</p>`,
+  { href: '#home', label: 'الرئيسية' }, 'Free & Plus');
 }
+
+function renderPlusPlans(focus = false) {
+  if (route().name !== 'plans') return;
+  if (plusActive && returnFromPlans && !pendingPlus) {
+    const destination = returnFromPlans;
+    returnFromPlans = undefined;
+    location.hash = destination;
+    return;
+  }
+  render({ focus });
+}
+
+function refreshForEntitlement() {
+  const { name, id } = route();
+  if (name === 'plans') {
+    renderPlusPlans();
+  } else if (name === 'phrases' || name === 'review'
+    || (name === 'meeting-prep' && id === 'mine')
+    || (name === 'practice' && id !== featured.id)
+    || (name === 'emails' && id !== featured.templateId)) {
+    render();
+  }
+}
+
+const operationMessages = {
+  status: 'جارٍ التحقق من الاشتراك والأسعار…',
+  purchase: 'جارٍ فتح نافذة الاشتراك لدى Apple…',
+  restore: 'جارٍ التحقق من مشتريات حسابك لدى Apple…',
+  manage: 'جارٍ فتح إدارة الاشتراك…',
+};
+
+function requestPlus(method, productId) {
+  if (pendingPlus) return;
+  if (!window.MasarsaPlus) {
+    plusChecked = true;
+    plusMessage = 'يُدار الاشتراك من تطبيق MASARSA على الآيفون.';
+    renderPlusPlans();
+    return;
+  }
+  if (method === 'purchase' && (plusActive || !plusProducts.has(productId))) return;
+  const id = ++plusId;
+  const timeout = method === 'status' ? setTimeout(() => {
+    window.masarsaPlusResult({ id, error: 'store_unavailable' });
+  }, 15000) : undefined;
+  pendingPlus = { id, method, timeout, entitlementRevision };
+  plusMessage = operationMessages[method];
+  renderPlusPlans();
+  try {
+    window.MasarsaPlus.postMessage(JSON.stringify({ id, method, productId }));
+  } catch {
+    window.masarsaPlusResult({ id, error: 'store_unavailable' });
+  }
+}
+
+window.masarsaPlusResult = ({ id, result, error }) => {
+  if (!pendingPlus || pendingPlus.id !== id) return;
+  const request = pendingPlus;
+  const { method } = request;
+  clearTimeout(request.timeout);
+  pendingPlus = undefined;
+  const wasActive = plusActive;
+  if (method === 'status') {
+    plusChecked = true;
+    if (Array.isArray(result?.products)) {
+      plusProducts = new Map(result.products.filter(product =>
+        plusPlans.some(plan => plan.id === product?.id) && typeof product.price === 'string' && product.price.trim()
+      ).map(product => [product.id, product.price]));
+    }
+  }
+  if (typeof result?.active === 'boolean'
+      && (method !== 'status' || request.entitlementRevision === entitlementRevision)) {
+    plusActive = result.active;
+  }
+  if (result?.sandbox === true || result?.environment === 'sandbox') plusSandbox = true;
+
+  if (error || !result) {
+    plusMessage = method === 'status' ? 'تعذّر تحديث الأسعار من Apple. حاول مرة ثانية.'
+      : method === 'manage' ? 'تعذّر فتح إدارة الاشتراك. تقدر تديره من اشتراكات حسابك لدى Apple.'
+      : method === 'restore' ? 'تعذّرت استعادة المشتريات من Apple. حاول مرة ثانية.'
+      : 'تعذّر إكمال الاشتراك عبر Apple. حاول مرة ثانية.';
+  } else {
+    switch (method) {
+      case 'status':
+        plusMessage = !plusActive && !plusProducts.size ? 'الأسعار غير متاحة من Apple حاليًا. حاول مرة ثانية.' : '';
+        break;
+      case 'purchase':
+        plusMessage = result.outcome === 'cancelled' ? 'أُلغيت عملية الشراء.'
+          : result.outcome === 'pending' ? 'الشراء بانتظار تأكيد Apple. يُفتح Plus بعد تأكيده.'
+          : plusActive ? 'اشتراك Plus مفعّل.' : 'تعذّر التحقق من الاشتراك. جرّب استعادة المشتريات.';
+        break;
+      case 'restore':
+        plusMessage = plusActive ? 'استُعيد اشتراك Plus.' : 'ما لقينا اشتراك Plus نشطًا على حساب Apple هذا.';
+        break;
+      default:
+        plusMessage = '';
+    }
+  }
+  if (route().name === 'plans') renderPlusPlans(method === 'purchase' && plusActive);
+  else if (plusActive !== wasActive) refreshForEntitlement();
+};
+
+window.masarsaPlusEntitlementChanged = ({ active }) => {
+  if (typeof active !== 'boolean') return;
+  entitlementRevision += 1;
+  if (plusActive === active) return;
+  plusActive = active;
+  if (plusActive) plusMessage = 'اشتراك Plus مفعّل.';
+  else plusMessage = 'انتهى الوصول إلى Plus. تقدر تستمر مع المحتوى المجاني.';
+  refreshForEntitlement();
+};
+
+window.masarsaPlusRefresh = () => requestPlus('status');
 
 function home() {
   const sections = [
@@ -836,11 +971,11 @@ function renderPhraseResults() {
     canOpenPhrase(phrase.id) &&
     (filter.category === 'all' || phrase.categoryId === filter.category) &&
     normalize(`${phrase.en} ${phrase.ar} ${phrase.hintAr}`).includes(query));
-  const available = previewPlan ? phrases.length : freePhraseIds.size;
+  const available = plusActive ? phrases.length : freePhraseIds.size;
   document.querySelector('#phrase-count').textContent = `عرض ${arabic(visible.length)} من أصل ${arabic(available)} من الجمل المتاحة`;
   document.querySelector('#phrase-count-en').textContent = `Showing ${visible.length} of ${available} available phrases`;
   const content = visible.length ? visible.map(phraseCard).join('') : '<p class="card">ما لقينا جملة مطابقة. جرّب كلمة ثانية أو اختر «الكل».</p>';
-  target.innerHTML = content + (previewPlan ? '' : `<p class="more-content"><a class="button outline" href="#plans">شاهد خطة المكتبة الكاملة</a></p>`);
+  target.innerHTML = content + (plusActive ? '' : `<p class="more-content"><a class="button outline" href="#plans">شاهد خطة المكتبة الكاملة</a></p>`);
 }
 
 function practice(id) {
@@ -849,10 +984,10 @@ function practice(id) {
     return view('محاكاة المواقف', 'اختر موقفًا، جاوب عن سؤال الاجتماع، وشوف كيف تحسّن ردك.',
       scenarios.map(item => `<a class="card list-link" href="#practice/${esc(item.id)}">
         <div class="split-heading"><h2>${esc(item.title)}</h2>${planTag(item.id === featured.id)}</div>${enLine(item.titleEn)}
-        <p class="muted">${esc(item.context)}</p><p class="action-text">${previewPlan || item.id === featured.id ? 'ابدأ التمرين ←' : 'اطّلع على الموقف ←'}</p></a>`).join(''), undefined, 'Work Scenarios');
+        <p class="muted">${esc(item.context)}</p><p class="action-text">${plusActive || item.id === featured.id ? 'ابدأ التمرين ←' : 'اطّلع على الموقف ←'}</p></a>`).join(''), undefined, 'Work Scenarios');
   }
   const back = { href: '#practice', label: 'كل المواقف' };
-  if (!previewPlan && id !== featured.id) return lockedView(scenario.title, scenario.titleEn, scenario.context, back);
+  if (!plusActive && id !== featured.id) return lockedView(scenario.title, scenario.titleEn, scenario.context, back);
   return view(esc(scenario.title), esc(scenario.context), `<article class="card">
     ${enLine(scenario.contextEn, 'context-en')}
     <h2>وش بتقول في الاجتماع؟</h2>
@@ -886,7 +1021,7 @@ function answer(id, index) {
     ${button('أعد المحاولة', 'retry', id, 'outline')}
     <a class="button outline" href="#phrases/${esc(scenario.phraseId)}">اسمع جملة مرتبطة</a>
     <a class="button primary" href="#emails/${esc(scenario.templateId)}">افتح إيميل المتابعة ←</a>
-  </div>${id === featured.id && !previewPlan ? '<p><a class="secondary-link" href="#plans">شاهد الخطط لتجربة بقية المواقف</a></p>' : ''}`;
+  </div>${id === featured.id && !plusActive ? '<p><a class="secondary-link" href="#plans">شاهد الخطط لتجربة بقية المواقف</a></p>' : ''}`;
   feedback.querySelector('h3').focus();
 }
 
@@ -894,10 +1029,10 @@ function emails(id) {
   const template = emailTemplates.find(item => item.id === id);
   if (!template) {
     return view('قوالب الإيميلات', 'اختر سبب الرسالة وعدّل تفاصيلها بالإنجليزي ثم انسخها.',
-      emailTemplates.map(item => `<a class="card list-link" href="#emails/${esc(item.id)}"><div class="split-heading"><h2>${esc(item.title)}</h2>${planTag(item.id === featured.templateId)}</div>${enLine(item.titleEn)}<p class="muted">${esc(item.purpose)}</p><p class="action-text">${previewPlan || item.id === featured.templateId ? 'افتح القالب ←' : 'اطّلع على القالب ←'}</p></a>`).join(''), undefined, 'Email Templates');
+      emailTemplates.map(item => `<a class="card list-link" href="#emails/${esc(item.id)}"><div class="split-heading"><h2>${esc(item.title)}</h2>${planTag(item.id === featured.templateId)}</div>${enLine(item.titleEn)}<p class="muted">${esc(item.purpose)}</p><p class="action-text">${plusActive || item.id === featured.templateId ? 'افتح القالب ←' : 'اطّلع على القالب ←'}</p></a>`).join(''), undefined, 'Email Templates');
   }
   const back = { href: '#emails', label: 'كل القوالب' };
-  if (!previewPlan && id !== featured.templateId) return lockedView(template.title, template.titleEn, template.purpose, back);
+  if (!plusActive && id !== featured.templateId) return lockedView(template.title, template.titleEn, template.purpose, back);
   return view(esc(template.title), esc(template.purpose), `<article class="card">
     ${enLine(template.purposeEn, 'context-en')}
     <h2>عدّل تفاصيل الإيميل</h2>
@@ -975,7 +1110,7 @@ function meetingDraftMarkup(draft, editable) {
 
 function meetingPrep(id) {
   const description = 'اكتب نقاط اجتماعك بالعربي وخذ مسودة رد وإيميل متابعة بالإنجليزي.';
-  if (id === 'mine' && previewPlan) {
+  if (id === 'mine' && plusActive) {
     const type = meetingTypes[0];
     return view('حضّر اجتماعك', description, `<form id="meeting-prep-form" class="card" method="post">
       <label for="meeting-type">نوع الموقف <bdi class="tile-en" lang="en">Meeting type</bdi></label>
@@ -994,7 +1129,7 @@ function meetingPrep(id) {
     returnFromPlans = location.hash;
     return view('حضّر اجتماعك', description, `<article class="card access-card">
       <h2>اكتب نقاط اجتماعك مع <bdi lang="en">Plus</bdi></h2>
-      <div class="actions"><a class="button primary" href="#plans">جرّب Plus</a><a class="button outline" href="#meeting-prep/example">شاهد المثال المجاني</a></div>
+      <div class="actions"><a class="button primary" href="#plans">شاهد خطط Plus</a><a class="button outline" href="#meeting-prep/example">شاهد المثال المجاني</a></div>
       </article>`, { href: '#meeting-prep', label: 'جهّز اجتماعي' }, 'Meeting Prep');
   }
   if (id === 'example') {
@@ -1049,7 +1184,7 @@ function translateForMeeting(notes) {
 }
 
 async function prepareMeeting(form) {
-  if (!previewPlan || form.dataset.pending) return;
+  if (!plusActive || form.dataset.pending) return;
   const status = form.querySelector('#prep-status');
   const output = document.querySelector('#prep-output');
   const controls = form.querySelectorAll('select, textarea, button');
@@ -1169,23 +1304,10 @@ app.addEventListener('click', event => {
   const phrase = phraseById.get(id);
   const template = emailTemplates.find(item => item.id === id);
   switch (action) {
-    case 'preview-plan': {
-      const plan = proposedPlans.find(option => option.id === id);
-      if (!plan) return;
-      previewPlan = plan.id;
-      const destination = returnFromPlans;
-      returnFromPlans = undefined;
-      tell(`فتحنا لك عرض الخطة ${plan.id === 'annual' ? 'السنوية' : 'الشهرية'} للتجربة.`);
-      if (destination) location.hash = destination;
-      else render({ focus: true, scroll: true });
-      break;
-    }
-    case 'preview-free':
-      previewPlan = undefined;
-      returnFromPlans = undefined;
-      render({ focus: true, scroll: true });
-      tell('رجعت للوصول المجاني. جملك وتقدّمك محفوظان.');
-      break;
+    case 'plus-purchase': requestPlus('purchase', id); break;
+    case 'plus-restore': requestPlus('restore'); break;
+    case 'plus-manage': requestPlus('manage'); break;
+    case 'plus-refresh': requestPlus('status'); break;
     case 'show-prep-example': {
       const output = document.querySelector('#prep-output');
       output.innerHTML = meetingDraftMarkup(meetingExample.draft, false)
@@ -1277,9 +1399,13 @@ document.querySelector('.skip').addEventListener('click', event => {
   event.preventDefault();
   document.querySelector('#content').focus();
 });
-window.addEventListener('hashchange', () => render({ focus: true, scroll: true }));
+window.addEventListener('hashchange', () => {
+  render({ focus: true, scroll: true });
+  if (route().name === 'plans') window.masarsaPlusRefresh();
+});
 window.addEventListener('pagehide', stopAudio);
 render();
+window.masarsaPlusRefresh();
 
 })();
 </script>

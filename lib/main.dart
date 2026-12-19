@@ -45,9 +45,15 @@ class EnglishWorkWebView extends StatefulWidget {
   State<EnglishWorkWebView> createState() => _EnglishWorkWebViewState();
 }
 
-class _EnglishWorkWebViewState extends State<EnglishWorkWebView> {
+class _EnglishWorkWebViewState extends State<EnglishWorkWebView>
+    with WidgetsBindingObserver {
   static const _entryAsset = 'assets/release-web/index.html';
   static const _meetingPrep = MethodChannel('online.masarsa.app/meeting-prep');
+  static const _plus = MethodChannel('online.masarsa.app/plus');
+  static const _plusProducts = {
+    'online.masarsa.app.plus.monthly',
+    'online.masarsa.app.plus.annual',
+  };
 
   late final WebViewController _controller;
   var _isLoading = true;
@@ -72,6 +78,7 @@ class _EnglishWorkWebViewState extends State<EnglishWorkWebView> {
       ..setJavaScriptMode(JavaScriptMode.unrestricted)
       ..setBackgroundColor(const Color(0xFFFAF8F1))
       ..enableZoom(false)
+      ..addJavaScriptChannel('MasarsaPlus', onMessageReceived: _handlePlus)
       ..addJavaScriptChannel(
         'MasarsaMeetingPrep',
         onMessageReceived: _translateMeeting,
@@ -130,7 +137,85 @@ class _EnglishWorkWebViewState extends State<EnglishWorkWebView> {
           },
         ),
       );
+    WidgetsBinding.instance.addObserver(this);
+    _plus.setMethodCallHandler(_handlePlusEvent);
     _loadTraining();
+  }
+
+  @override
+  void dispose() {
+    WidgetsBinding.instance.removeObserver(this);
+    _plus.setMethodCallHandler(null);
+    super.dispose();
+  }
+
+  @override
+  void didChangeAppLifecycleState(AppLifecycleState state) {
+    if (state == AppLifecycleState.resumed) {
+      _sendToPage('masarsaPlusRefresh');
+    }
+  }
+
+  Future<void> _sendToPage(String callback, [Object? argument]) async {
+    if (!mounted) return;
+    try {
+      await _controller.runJavaScript(
+        'window.$callback?.(${jsonEncode(argument)})',
+      );
+    } catch (_) {
+      // The bundled page can reload while a native sheet is in progress.
+    }
+  }
+
+  Future<void> _handlePlusEvent(MethodCall call) async {
+    final args = call.arguments;
+    if (call.method == 'entitlementsChanged' &&
+        args is Map &&
+        args['active'] is bool) {
+      await _sendToPage('masarsaPlusEntitlementChanged', {
+        'active': args['active'],
+      });
+    }
+  }
+
+  Future<void> _handlePlus(JavaScriptMessage message) async {
+    if (message.message.length > 1024) return;
+    final Object? payload;
+    try {
+      payload = jsonDecode(message.message);
+    } on FormatException {
+      return;
+    }
+    if (payload is! Map<String, dynamic>) return;
+    final id = payload['id'];
+    final method = payload['method'];
+    final productId = payload['productId'];
+    if (id is! int || id < 1 || method is! String) return;
+
+    final response = <String, Object>{'id': id};
+    if (!const {'status', 'purchase', 'restore', 'manage'}.contains(method) ||
+        (method == 'purchase' && !_plusProducts.contains(productId))) {
+      response['error'] = 'invalid_product';
+    } else {
+      try {
+        final result = await _plus.invokeMapMethod<String, dynamic>(
+          method,
+          method == 'purchase' ? productId : null,
+        );
+        if (result == null) {
+          response['error'] = 'status_failed';
+        } else {
+          response['result'] = result;
+        }
+      } on PlatformException catch (error) {
+        response['error'] = error.code;
+      } on MissingPluginException {
+        response['error'] = 'unavailable';
+      } catch (_) {
+        response['error'] = 'status_failed';
+      }
+    }
+    await _sendToPage('masarsaPlusResult', response);
   }
 
   Future<void> _translateMeeting(JavaScriptMessage message) async {

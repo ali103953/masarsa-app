@@ -12,8 +12,8 @@ workflows:
         - apple
       vars:
         BUNDLE_ID: online.masarsa.app
-        APP_VERSION: "1.0.6"
-        APP_BUILD_NUMBER: "48"
+        APP_VERSION: "1.0.7"
+        APP_BUILD_NUMBER: "49"
       ios_signing:
         distribution_type: app_store
         bundle_identifier: $BUNDLE_ID
@@ -22,7 +22,7 @@ workflows:
       events:
         - push
       branch_patterns:
-        - pattern: public-testflight-1.0.6-48
+        - pattern: public-testflight-1.0.7-49
           include: true
           source: true
       cancel_previous_builds: false
@@ -48,7 +48,11 @@ workflows:
           /usr/libexec/PlistBuddy -c "Set :CFBundleDisplayName MASARSA" ios/Runner/Info.plist
           /usr/libexec/PlistBuddy -c "Set :CFBundleName EnglishWorkSA" ios/Runner/Info.plist
           cp -R brand/AppIcon.appiconset/. ios/Runner/Assets.xcassets/AppIcon.appiconset/
-          cp brand/AppDelegate.swift ios/Runner/AppDelegate.swift
+          {
+            cat brand/AppDelegate.swift
+            printf '\n'
+            cat brand/MasarsaPlusStore.swift
+          } > ios/Runner/AppDelegate.swift
           for settings in ios/Flutter/Debug.xcconfig ios/Flutter/Release.xcconfig; do
             printf '\nOTHER_LDFLAGS = $(inherited) -weak_framework Translation\n' >> "$settings"
           done
@@ -67,8 +71,8 @@ workflows:
 
       - name: Build IPA
         script: |
-          test "$APP_VERSION" = "1.0.6" || exit 1
-          test "$APP_BUILD_NUMBER" = "48" || exit 1
+          test "$APP_VERSION" = "1.0.7" || exit 1
+          test "$APP_BUILD_NUMBER" = "49" || exit 1
 
           flutter build ipa --release \
             --build-name="$APP_VERSION" \

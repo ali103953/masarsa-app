@@ -9,6 +9,7 @@ import UIKit
   private var meetingTranslation: UIViewController?
   private var meetingRequestID: UUID?
   private var meetingResult: FlutterResult?
+  private var plusStore: MasarsaPlusStore?
 
   override func application(
     _ application: UIApplication,
@@ -19,6 +20,7 @@ import UIKit
 
   func didInitializeImplicitFlutterEngine(_ engineBridge: FlutterImplicitEngineBridge) {
     GeneratedPluginRegistrant.register(with: engineBridge.pluginRegistry)
+    plusStore = MasarsaPlusStore(messenger: engineBridge.applicationRegistrar.messenger())
     let channel = FlutterMethodChannel(
       name: "online.masarsa.app/meeting-prep",
       binaryMessenger: engineBridge.applicationRegistrar.messenger()

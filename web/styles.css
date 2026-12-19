@@ -109,7 +109,10 @@ a { color: inherit; }
 .plan-card .button { width: 100%; }
 .plan-price { font-size: clamp(23px,4vw,32px); font-weight: 730; margin: 12px 0; }
 .plan-price small { font-size: 14px; color: var(--muted); font-weight: 650; white-space: nowrap; }
-.plan-saving { color: var(--green); font-weight: 670; }
+.plan-membership { color: var(--green); font-weight: 670; }
+.plan-price-unavailable { font-size: 16px; color: var(--muted); }
+.sandbox-note { color: var(--accent-dark); background: var(--lavender); }
+#plus-status { min-height: 1.5em; }
 .more-content { text-align: center; }
 .secondary-link { color: var(--accent-dark); font-weight: 650; }
 .split-heading { display: flex; align-items: baseline; gap: 10px; justify-content: space-between; }
